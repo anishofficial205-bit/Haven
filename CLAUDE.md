@@ -31,6 +31,7 @@ npx tsc --noEmit        # typecheck
 npx expo lint           # lint
 npm run test:db         # database security tests (in-memory Postgres, no Supabase needed)
 npx expo install <pkg>  # add a package (never plain npm install)
+npm run deploy:web      # publish the web version to https://anish205-consent-app.expo.app
 ```
 
 Expo imports that changed in SDK 57: `Tabs` from `expo-router/js-tabs`, `Stack` from `expo-router/stack`.

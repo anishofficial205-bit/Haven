@@ -60,7 +60,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test:db": "node supabase/tests/security.test.mjs"
+    "test:db": "node supabase/tests/security.test.mjs",
+    "deploy:web": "expo export -p web && npx eas-cli@latest deploy --prod"
   },
   "private": true
 }
