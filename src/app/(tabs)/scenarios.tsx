@@ -163,7 +163,7 @@ function Pill({ scenario, status }: { scenario: Scenario; status: ScenarioStatus
 
 const styles = StyleSheet.create({
   content: {
-    gap: spacing.md,
+    gap: spacing.lg,
   },
   grow: {
     flex: 1,
@@ -206,9 +206,9 @@ const styles = StyleSheet.create({
     gap: tileGap,
   },
   pill: {
-    minHeight: 76,
-    borderRadius: 38,
-    padding: 7,
+    minHeight: 80,
+    borderRadius: 40,
+    padding: 9,
     paddingRight: spacing.md,
     flexDirection: 'row',
     alignItems: 'center',

@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
     opacity: 0.88,
   },
   block: {
-    gap: spacing.sm + 2,
+    gap: spacing.md,
   },
   choice: {
     minHeight: 54,

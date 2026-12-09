@@ -26,7 +26,7 @@ export function AppHeader({ eyebrow, title }: Props) {
   // Long titles (a long username on Home) shrink to stay on one line.
   const size = Math.max(15, Math.min(21, Math.floor(390 / Math.max(title.length, 1))));
   return (
-    <View style={[styles.header, { paddingTop: insets.top + spacing.sm }]}>
+    <View style={[styles.header, { paddingTop: insets.top + spacing.md }]}>
       <Dots />
       <PressableScale
         onPress={() => router.push('/profile')}
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.sm,
+    paddingBottom: spacing.md,
   },
   titles: {
     flex: 1,

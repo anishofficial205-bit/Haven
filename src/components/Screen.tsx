@@ -19,7 +19,8 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.lg,
-    gap: spacing.lg,
+    paddingBottom: spacing.xxl,
+    gap: spacing.xl,
     flexGrow: 1,
   },
 });

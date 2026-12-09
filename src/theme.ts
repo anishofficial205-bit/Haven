@@ -105,13 +105,13 @@ export const spacing = {
   sm: 8,
   md: 12,
   /** Screen gutter */
-  lg: 16,
-  xl: 24,
-  xxl: 32,
+  lg: 20,
+  xl: 28,
+  xxl: 40,
 } as const;
 
 /** Gap between neighbouring blocks */
-export const tileGap = 8;
+export const tileGap = 12;
 
 export const radii = {
   chip: 12,

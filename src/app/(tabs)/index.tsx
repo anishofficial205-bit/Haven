@@ -16,7 +16,7 @@ import { strings } from '@/i18n/en';
 import { useConfessionFeed, useConfessionOfTheDay, type PostCard } from '@/lib/posts';
 import { scenarios, statusOf, useScenarioProgress } from '@/lib/scenarios';
 import { useQuestionReplies, useSpaces, useWeeklyQuestions, type WeeklyQuestion } from '@/lib/spaces';
-import { FEATURE_TONE, radii, spacing, type Feature } from '@/theme';
+import { FEATURE_TONE, radii, spacing, type Feature, tileGap } from '@/theme';
 
 const copy = strings.home;
 
@@ -185,7 +185,7 @@ function ConfessionRow({ post }: { post: PostCard }) {
 
 const styles = StyleSheet.create({
   content: {
-    gap: spacing.md,
+    gap: spacing.lg,
     paddingTop: spacing.sm,
   },
   flex: {
@@ -195,10 +195,10 @@ const styles = StyleSheet.create({
     fontSize: 30,
     lineHeight: 32,
     letterSpacing: -1.4,
-    marginBottom: spacing.xs,
+    marginBottom: spacing.sm,
   },
   hero: {
-    minHeight: 184,
+    minHeight: 200,
     padding: spacing.lg,
   },
   heroMascot: {
@@ -234,14 +234,14 @@ const styles = StyleSheet.create({
   },
   doors: {
     flexDirection: 'row',
-    gap: spacing.sm + 2,
+    gap: tileGap,
   },
   doorCell: {
     flex: 1,
   },
   door: {
-    minHeight: 150,
-    padding: spacing.md,
+    minHeight: 156,
+    padding: spacing.md + 2,
     gap: spacing.xs,
   },
   doorTitle: {
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     bottom: -8,
   },
   row: {
-    gap: spacing.sm,
+    gap: spacing.md,
     padding: spacing.lg,
   },
   rowHead: {

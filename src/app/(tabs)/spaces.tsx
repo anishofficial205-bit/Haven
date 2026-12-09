@@ -195,7 +195,7 @@ function Pill({ space }: { space: Space }) {
 const styles = StyleSheet.create({
   content: {
     paddingTop: spacing.sm,
-    gap: spacing.md,
+    gap: spacing.lg,
   },
   flex: {
     flex: 1,

@@ -704,9 +704,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   reaction: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     alignItems: 'center',
     justifyContent: 'center',
   },

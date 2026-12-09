@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radii.card,
     borderWidth: 1,
-    padding: spacing.lg - 2,
-    gap: spacing.sm + 2,
+    padding: spacing.lg,
+    gap: spacing.md,
   },
 });
