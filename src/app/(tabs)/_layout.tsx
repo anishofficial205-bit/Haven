@@ -4,7 +4,7 @@ import { House, LifeBuoy, MessageCircleHeart, Split, UsersRound } from 'lucide-r
 import { AppHeader } from '@/components/AppHeader';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { strings } from '@/i18n/en';
-import { useAuth } from '@/lib/auth';
+import type { Feature } from '@/theme';
 
 const TABS: TabItem[] = [
   { name: 'index', label: strings.tabs.home, icon: House },
@@ -14,28 +14,24 @@ const TABS: TabItem[] = [
   { name: 'help', label: strings.tabs.help, icon: LifeBuoy },
 ];
 
-function todayLabel() {
-  return strings.header.today(new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' }));
-}
+const FEATURES: Record<string, Feature | undefined> = {
+  index: undefined,
+  scenarios: 'scenarios',
+  confess: 'confess',
+  spaces: 'spaces',
+  help: 'help',
+};
 
 export default function TabsLayout() {
-  const { profile } = useAuth();
-  const titles: Record<string, { eyebrow: string; title: string }> = {
-    index: { eyebrow: todayLabel(), title: strings.header.hello(profile?.username ?? '') },
-    scenarios: { eyebrow: strings.header.eyebrows.scenarios, title: strings.tabs.scenarios },
-    confess: { eyebrow: strings.header.eyebrows.confess, title: strings.tabs.confess },
-    spaces: { eyebrow: strings.header.eyebrows.spaces, title: strings.tabs.spaces },
-    help: { eyebrow: strings.header.eyebrows.help, title: strings.tabs.help },
-  };
   return (
     <Tabs
-      screenOptions={({ route }) => ({ header: () => <AppHeader {...titles[route.name]} /> })}
+      screenOptions={({ route }) => ({
+        header: () => (
+          <AppHeader label={TABS.find((tab) => tab.name === route.name)?.label ?? ''} feature={FEATURES[route.name]} />
+        ),
+      })}
       tabBar={({ state, navigation }) => (
-        <TabBar
-          tabs={TABS}
-          active={state.routes[state.index].name}
-          onSelect={(name) => navigation.navigate(name)}
-        />
+        <TabBar tabs={TABS} active={state.routes[state.index].name} onSelect={(name) => navigation.navigate(name)} />
       )}>
       {TABS.map((tab) => (
         <Tabs.Screen key={tab.name} name={tab.name} options={{ title: tab.label }} />

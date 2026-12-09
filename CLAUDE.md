@@ -15,6 +15,8 @@ Full spec: `docs/SPEC.md`. Read it before changing anything. Expo-specific rules
   periwinkle, help mint, profile orange. Home uses all five. Use the area's tone for any new Glow.
   Inside an area, build panels, rims, chips and text out of that colour's nine `shades` (src/theme.ts);
   Scenarios is the first screen done this way (picture hero + picture pills, `ScenarioArt`).
+  Tabs share one top bar (`AppHeader`): the tab's name in a chip with its area's colour dot, then the
+  person's initial (opens Profile, in Profile orange) and the panic shield as matching round buttons.
   Approved mockups: https://claude.ai/artifact/MmkAevChtn62VdSL1h4pxq and
   https://claude.ai/artifact/5PxDfxQRBMPEr4FfrNSdt4 (variation 1).
 - Backend: Supabase (Postgres, Auth, RLS). SQL in `supabase/migrations/`.

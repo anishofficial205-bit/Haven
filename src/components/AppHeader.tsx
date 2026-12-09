@@ -1,62 +1,115 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { ShieldCheck } from 'lucide-react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
-import { Avatar } from '@/components/Avatar';
 import { Dots } from '@/components/Dots';
-import { PanicButton } from '@/components/PanicButton';
-import { PressableScale } from '@/components/PressableScale';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { useAuth } from '@/lib/auth';
-import { spacing } from '@/theme';
+import { usePanic } from '@/lib/panic';
+import { FEATURE_TONE, fonts, radii, shades, spacing, type Feature } from '@/theme';
 
 type Props = {
-  /** Small line above the title */
-  eyebrow: string;
-  title: string;
+  /** The tab's name, shown in the chip */
+  label: string;
+  /** Which area's colour the chip's dot takes. Leave out on Home, which uses yellow. */
+  feature?: Feature;
 };
 
-/** The header on every tab: your avatar, where you are, and the panic shield. */
-export function AppHeader({ eyebrow, title }: Props) {
+const ME = shades[FEATURE_TONE.profile];
+
+/**
+ * The bar on every tab: where you are as a small chip in that area's colour,
+ * then your initial (opens Profile) and the panic shield, styled as a pair.
+ */
+export function AppHeader({ label, feature }: Props) {
   const theme = useTheme();
   const { profile } = useAuth();
+  const { quickExit, openHelp } = usePanic();
   const insets = useSafeAreaInsets();
-  // Long titles (a long username on Home) shrink to stay on one line.
-  const size = Math.max(15, Math.min(21, Math.floor(390 / Math.max(title.length, 1))));
+  const dot = feature ? shades[FEATURE_TONE[feature]][2] : theme.primary;
+  const initial = (profile?.username ?? '').charAt(0).toUpperCase();
+
   return (
-    <View style={[styles.header, { paddingTop: insets.top + spacing.md }]}>
+    <View style={[styles.bar, { paddingTop: insets.top + spacing.md }]}>
       <Dots />
-      <PressableScale
+      <View
+        accessibilityRole="header"
+        style={[styles.chip, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+        <View style={[styles.dot, { backgroundColor: dot }]} />
+        <AppText variant="label" numberOfLines={1} style={styles.chipText}>
+          {label}
+        </AppText>
+      </View>
+      <View style={styles.flex} />
+      <Pressable
         onPress={() => router.push('/profile')}
         accessibilityRole="button"
         accessibilityLabel={strings.header.openProfile}
-        hitSlop={4}>
-        <Avatar id={profile?.avatar_id ?? 1} size={40} />
-      </PressableScale>
-      <View style={styles.titles} accessibilityRole="header">
-        <AppText variant="caption" color={theme.textSecondary} numberOfLines={1}>
-          {eyebrow}
+        hitSlop={4}
+        style={[styles.button, { backgroundColor: ME[7], borderColor: ME[6] }]}>
+        <AppText color={ME[1]} style={styles.initial}>
+          {initial}
         </AppText>
-        <AppText variant="title" numberOfLines={1} style={{ fontSize: size, lineHeight: size * 1.2 }}>
-          {title}
-        </AppText>
-      </View>
-      <PanicButton />
+      </Pressable>
+      <Pressable
+        onPress={quickExit}
+        onLongPress={openHelp}
+        accessibilityRole="button"
+        accessibilityLabel={strings.header.panicButton}
+        accessibilityHint={strings.header.panicHint}
+        hitSlop={4}
+        style={[styles.button, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+        <ShieldCheck size={18} color={theme.text} />
+      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
+  bar: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    gap: spacing.sm,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.md,
   },
-  titles: {
+  flex: {
     flex: 1,
+  },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    height: 40,
+    paddingLeft: 14,
+    paddingRight: spacing.lg - 4,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    flexShrink: 1,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  chipText: {
+    fontSize: 15,
+    lineHeight: 20,
+  },
+  button: {
+    width: 40,
+    height: 40,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  initial: {
+    fontFamily: fonts.bold,
+    fontSize: 16,
+    lineHeight: 20,
   },
 });

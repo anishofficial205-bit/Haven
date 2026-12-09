@@ -20,16 +20,6 @@ export const en = {
   },
 
   header: {
-    hello: (username: string) => `Hello, ${username}`,
-    helloGuest: 'Hello',
-    greeting: 'Welcome back,',
-    today: (date: string) => `Today ${date}`,
-    eyebrows: {
-      scenarios: 'Stories where you choose',
-      confess: 'Always anonymous',
-      spaces: 'Find the people who get it',
-      help: "You don't have to carry it alone",
-    },
     openProfile: 'Open your profile',
     panicButton: 'Quick exit',
     panicHint: 'Leaves the app instantly. Hold for helplines.',
