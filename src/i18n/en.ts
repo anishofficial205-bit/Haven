@@ -29,6 +29,8 @@ export const en = {
     back: 'Back',
     close: 'Close',
     comingSoon: 'This part is being built',
+    offline: "We can't reach the app's server right now. Check your internet, then try again in a few minutes.",
+    retry: 'Try again',
     genericError: "Something went wrong on our side. Check your internet and try again.",
     notConfigured: 'The app is not connected to its database yet. See the README to set it up.',
     showPassword: 'Show password',

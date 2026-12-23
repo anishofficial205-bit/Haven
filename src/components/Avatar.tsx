@@ -131,7 +131,7 @@ function Body({ shape, fill }: { shape: Shape; fill: string }) {
       return (
         <G fill={fill}>
           {PETALS.map((petal) => (
-            <Circle key={petal.cx} {...petal} r={19} />
+            <Circle key={`${petal.cx}-${petal.cy}`} {...petal} r={19} />
           ))}
           <Circle cx={50} cy={52} r={26} />
         </G>

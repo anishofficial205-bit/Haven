@@ -50,6 +50,7 @@ export default function CreateAccountScreen() {
     queryKey: ['username-check', checkedName],
     enabled: wellFormed && settled && isSupabaseConfigured,
     gcTime: 0,
+    retry: 1,
     queryFn: async () => {
       const result = await checkUsername(checkedName);
       const needsIdeas = result === 'taken' || result === 'blocked';
@@ -70,6 +71,8 @@ export default function CreateAccountScreen() {
   const strength = passwordStrength(password);
   const strengthColor = { tooShort: theme.danger, weak: theme.warning, okay: theme.primary, strong: theme.success }[strength];
   const strengthSteps = { tooShort: 0, weak: 1, okay: 2, strong: 3 }[strength];
+  // Without an answer about the name nobody can sign up, so say why instead of leaving a dead button.
+  const unreachable = wellFormed && settled && check.isError && !check.isFetching;
   const canSubmit = status === 'ok' && strength !== 'tooShort' && Boolean(ageBand);
 
   const usernameError =
@@ -109,6 +112,14 @@ export default function CreateAccountScreen() {
             <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
               {formError}
             </AppText>
+          ) : null}
+          {unreachable ? (
+            <>
+              <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
+                {strings.common.offline}
+              </AppText>
+              <Button variant="secondary" label={strings.common.retry} onPress={() => check.refetch()} />
+            </>
           ) : null}
           <Button label={copy.submit} disabled={!canSubmit} loading={submitting} onPress={onSubmit} />
         </>
