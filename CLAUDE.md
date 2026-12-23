@@ -74,6 +74,12 @@ Signed-in screens outside the tabs use `ScreenHeader`, which carries the panic s
 `src/lib/panic.tsx` wraps everything: after a quick exit only the calculator is rendered.
 Call `useBlockScreenshots()` (src/lib/privacy.ts) on confession detail and help request screens.
 
+## Web version
+
+The live link opens as a phone mockup on computers: `src/app/+html.tsx` sends wide screens to
+`public/phone.html`, which runs the real app in a frame. Phones get the app full screen.
+`PhoneMockup.web.tsx` adds the status-bar insets and mouse drag-to-scroll inside the frame.
+
 ## Posts
 
 Confess (`src/app/(tabs)/confess.tsx`) has two modes: Read, a deck of other people's confessions swiped

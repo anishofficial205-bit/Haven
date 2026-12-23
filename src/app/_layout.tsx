@@ -13,6 +13,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { PhoneMockup } from '@/components/PhoneMockup';
 import { useSchemeName, useTheme } from '@/hooks/useTheme';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { PanicProvider } from '@/lib/panic';
@@ -40,9 +41,11 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <SettingsProvider>
         <AuthProvider>
-          <PanicProvider>
-            <RootNavigator />
-          </PanicProvider>
+          <PhoneMockup>
+            <PanicProvider>
+              <RootNavigator />
+            </PanicProvider>
+          </PhoneMockup>
         </AuthProvider>
       </SettingsProvider>
     </QueryClientProvider>
