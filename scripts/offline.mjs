@@ -9,9 +9,9 @@ const files = fs
   .readdirSync(dist, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile())
   .map((entry) => path.relative(dist, path.join(entry.parentPath, entry.name)))
-  .filter((file) => /^(_expo|assets)\//.test(file) || /^[^/]+\.(png|ico)$/.test(file))
+  .filter((file) => (/^(_expo|assets)\//.test(file) && !path.basename(file).startsWith('.')) || /^[^/]+\.(png|ico)$/.test(file))
   .sort();
-const urls = ['/', '/phone.html', ...files.map((file) => '/' + file.split('/').map(encodeURIComponent).join('/'))];
+const urls = ['/', '/phone.html', ...files.map((file) => encodeURI('/' + file))];
 const version = createHash('sha1');
 for (const file of ['index.html', 'phone.html', ...files]) version.update(file).update(fs.readFileSync(path.join(dist, file)));
 
@@ -27,8 +27,9 @@ addEventListener('install', (event) => {
     const cache = await caches.open(CACHE);
     await Promise.all(URLS.map(async (url) => {
       const response = await fetch(url, { cache: 'reload' });
-      if (!response.ok) throw new Error(url);
-      await cache.put(url, await plain(response));
+      if (response.ok) await cache.put(url, await plain(response));
+      // A missing font is survivable; a missing page or script is not.
+      else if (/^\\/(phone.html)?$|\\.js$/.test(url)) throw new Error(url);
     }));
     await skipWaiting();
   })());
