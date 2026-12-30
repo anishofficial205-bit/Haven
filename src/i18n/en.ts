@@ -42,12 +42,6 @@ export const en = {
     promise: 'No phone number, no email, no photos.',
     join: 'Create account',
     signIn: 'Sign in',
-    /** Someone asks, someone answers. */
-    exchanges: [
-      ['Hug?', 'High five instead.'],
-      ['Can I post this one?', 'Not that one.'],
-      ['Hold my hand?', "Yes. I'd like that."],
-    ],
   },
 
   join: {
@@ -60,6 +54,7 @@ export const en = {
       body: "Something a friend wouldn't guess is you.",
       placeholder: 'quiet_fox',
       note: 'Nobody else using the app sees it.',
+      ideas: 'Or take one of these',
       more: 'Show other names',
     },
     face: {
@@ -68,12 +63,12 @@ export const en = {
     },
     password: {
       title: 'Lock it',
-      body: "Pick one you'll remember. We don't have your email, so we can't send you a new one.",
-      note: 'Nobody can see your password, not even us.',
+      body: "Pick one you'll remember.",
+      note: "We don't have your email, so we can't send a new one.",
     },
     goal: {
-      title: (username: string) => `What brings you here, ${username}?`,
-      body: "We'll put it first on your home screen.",
+      title: 'What brings you here?',
+      body: "We'll put it first on your Home.",
       options: {
         scenarios: 'Practise tricky moments',
         confess: 'Get something off my chest',
@@ -83,17 +78,17 @@ export const en = {
     },
     moments: {
       title: 'Which of these feel familiar?',
-      body: "Pick as many as you like. You'll practise these first.",
+      body: "You'll practise these first.",
       options: {
-        hug: 'Relatives who want a hug',
-        again: 'Being asked again and again',
-        screenshots: 'Screenshots of my chats',
-        questions: 'Nosy questions at home',
-        photos: 'Pics posted without asking',
-        friends: "Friends who won't drop it",
-        assumed: 'A partner who stopped asking',
-        phone: 'Someone going through my phone',
-        senior: 'A senior or a boss',
+        hug: 'Hugs from relatives',
+        again: 'Being asked again',
+        screenshots: 'Chat screenshots',
+        questions: 'Nosy questions',
+        photos: 'Pics posted',
+        friends: 'Pushy friends',
+        assumed: 'A partner',
+        phone: 'My phone checked',
+        senior: 'Seniors or bosses',
         party: 'Parties',
       },
     },
@@ -117,23 +112,22 @@ export const en = {
     },
     avoid: {
       title: "Anything you'd rather not see?",
-      body: "We'll keep posts about these out of your feeds.",
+      body: "We'll keep these posts out of your feeds.",
     },
     spaces: {
       title: 'Where would you fit in?',
-      body: 'Join a space or two. You can leave any time.',
-      note: "Nobody else using the app sees which ones.",
+      body: 'Join a space or two. Leave any time.',
     },
     writing: {
       title: 'If you ever write to a professional',
-      body: "We'll fill this in for you, so it's one less thing to think about.",
+      body: "We'll fill this in for you.",
       language: 'Which language?',
       time: 'When should they reply?',
     },
     exit: {
       title: 'Know your way out',
-      tap: 'Someone walks in. Tap the shield.',
-      hold: "It's a calculator now. Hold = for two seconds to come back.",
+      tap: 'Someone walks in? Tap the shield.',
+      hold: 'Now hold = for two seconds to come back.',
       done: "That's it. The shield is on every screen.",
     },
     deal: {
@@ -141,17 +135,15 @@ export const en = {
       ours: {
         title: 'We say yes to',
         points: [
-          'Putting Anonymous on everything you post.',
-          'Keeping your made-up name, age group, face and what you do here. Never who you are.',
-          'Checking every reply before you see it.',
+          'Putting Anonymous on everything you post',
+          'Never asking who you really are',
         ],
       },
       yours: {
         title: 'You say yes to',
         points: [
-          "Telling your own story, not someone else's.",
-          'Leaving out names, numbers and screenshots.',
-          'Taking no for an answer.',
+          "Telling your own story, not someone else's",
+          'Taking no for an answer',
         ],
       },
       hold: 'Hold to say yes',
@@ -164,7 +156,7 @@ export const en = {
       first: "You'll practise this first",
       line: 'A line to borrow',
       spaces: "You've joined",
-      avoid: "We'll keep these out of your feeds",
+      avoid: 'Kept out of your feeds',
       change: 'Change any of this from your profile.',
       open: 'Open the app',
     },
@@ -172,7 +164,7 @@ export const en = {
 
   age: {
     title: 'How old are you?',
-    body: 'We only keep the age group, never your birthday.',
+    body: 'We only keep the age group.',
     bands: {
       under_16: 'Under 16',
       '16_17': '16–17',

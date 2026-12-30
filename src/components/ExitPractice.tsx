@@ -2,7 +2,8 @@ import { ShieldCheck } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { PaletteContext } from '@/hooks/useTheme';
+import { Character } from '@/components/Character';
+import { Glow } from '@/components/Glow';
 import { strings } from '@/i18n/en';
 import { palettes, radii, shades, spacing } from '@/theme';
 
@@ -20,15 +21,7 @@ const theme = palettes.dark;
 type Props = { stage: PracticeStage; onStage: (stage: PracticeStage) => void };
 
 /** A small copy of the app to try the quick exit on, before it's ever needed. */
-export function ExitPractice(props: Props) {
-  return (
-    <PaletteContext value={theme}>
-      <Practice {...props} />
-    </PaletteContext>
-  );
-}
-
-function Practice({ stage, onStage }: Props) {
+export function ExitPractice({ stage, onStage }: Props) {
   if (stage === 'calculator') {
     return (
       <View style={[styles.frame, styles.calculator, { borderColor: theme.border }]}>
@@ -73,18 +66,18 @@ function Practice({ stage, onStage }: Props) {
           <ShieldCheck size={20} color={theme.text} />
         </Pressable>
       </View>
-      <View style={styles.card} aria-hidden>
-        <View style={[styles.line, { width: '88%' }]} />
-        <View style={[styles.line, { width: '72%' }]} />
-        <View style={[styles.line, { width: '46%' }]} />
-      </View>
+      <Glow tone="pink" style={styles.card}>
+        <View style={[styles.line, { width: '62%' }]} />
+        <View style={[styles.line, { width: '44%' }]} />
+        <Character name="face-2" size={150} style={styles.friend} />
+      </Glow>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   frame: {
-    height: 330,
+    height: 312,
     borderRadius: 28,
     borderWidth: 1,
     padding: spacing.lg - 4,
@@ -128,12 +121,15 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     padding: spacing.lg,
     gap: spacing.md,
-    justifyContent: 'flex-end',
-    backgroundColor: P[5],
+  },
+  friend: {
+    position: 'absolute',
+    right: -18,
+    bottom: -22,
   },
   line: {
-    height: 14,
-    borderRadius: 7,
+    height: 12,
+    borderRadius: 6,
     backgroundColor: 'rgba(255, 255, 255, 0.55)',
   },
   calculator: {

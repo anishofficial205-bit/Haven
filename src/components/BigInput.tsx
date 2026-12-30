@@ -16,23 +16,33 @@ type Props = Omit<TextInputProps, 'style'> & {
   password?: boolean;
 };
 
-/** One big line to type on. Used for signing up and signing in. */
+/** One big field, ringed in yellow while typing. Used for signing up and signing in. */
 export function BigInput({ label, quietLabel, help, error, password, ...rest }: Props) {
   const theme = useTheme();
   const [hidden, setHidden] = useState(true);
+  const [focused, setFocused] = useState(false);
   const Icon = hidden ? Eye : EyeOff;
   return (
     <View style={styles.wrap}>
       {quietLabel ? null : <AppText variant="bodyStrong">{label}</AppText>}
-      <View style={[styles.row, { borderColor: error ? theme.danger : theme.text }]}>
+      <View
+        style={[
+          styles.row,
+          {
+            backgroundColor: theme.surface,
+            borderColor: error ? theme.danger : focused ? theme.primary : 'rgba(255, 255, 255, 0.28)',
+          },
+        ]}>
         <TextInput
           autoCapitalize="none"
           autoCorrect={false}
           {...rest}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           accessibilityLabel={label}
           secureTextEntry={password && hidden}
-          placeholderTextColor={theme.border}
-          selectionColor={theme.text}
+          placeholderTextColor="rgba(255, 255, 255, 0.45)"
+          selectionColor={theme.primary}
           style={[styles.input, { color: theme.text }]}
         />
         {password ? (
@@ -64,15 +74,18 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomWidth: 2.5,
+    borderWidth: 1.6,
+    borderRadius: 22,
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.sm,
   },
   input: {
     flex: 1,
     minWidth: 0,
-    height: 58,
+    height: 60,
     fontFamily: fonts.bold,
-    fontSize: 27,
-    letterSpacing: -0.8,
+    fontSize: 20,
+    letterSpacing: -0.5,
     padding: 0,
     outlineStyle: 'none',
   } as object,

@@ -86,7 +86,8 @@ function RootNavigator() {
           <Stack.Screen name="(onboarding)" />
         </Stack.Protected>
         <Stack.Protected guard={stage === 'consent'}>
-          <Stack.Screen name="consent" />
+          {/* Its first question slides in by itself, straight after the password. */}
+          <Stack.Screen name="consent" options={{ animation: 'none' }} />
         </Stack.Protected>
         <Stack.Protected guard={stage === 'app'}>
           <Stack.Screen name="(tabs)" />

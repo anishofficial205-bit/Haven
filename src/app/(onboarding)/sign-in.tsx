@@ -7,16 +7,17 @@ import { Button } from '@/components/Button';
 import { StepScreen } from '@/components/StepScreen';
 
 import { USERNAME_MAX } from '@/config';
+import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { isUsernameWellFormed } from '@/lib/account';
 import { useAuth } from '@/lib/auth';
 import { goBack } from '@/lib/nav';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { floodPalette } from '@/theme';
 
 const copy = strings.signIn;
 
 export default function SignInScreen() {
+  const theme = useTheme();
   const pathname = usePathname();
   const { signIn } = useAuth();
   const [username, setUsername] = useState('');
@@ -41,14 +42,15 @@ export default function SignInScreen() {
 
   return (
     <StepScreen
-      tone="peri"
+      tone="lilac"
+      art="face-5"
       title={copy.title}
       subtitle={copy.body}
       onBack={() => goBack(pathname)}
       footer={
         <>
           {error ? (
-            <AppText variant="label" color={floodPalette('peri').danger} accessibilityLiveRegion="polite">
+            <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
               {error}
             </AppText>
           ) : null}

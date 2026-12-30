@@ -4,13 +4,15 @@ import { Shuffle } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { PillAnswer, TagAnswer } from '@/components/Answers';
+import { RowAnswer, TagAnswer } from '@/components/Answers';
 import { AppText } from '@/components/AppText';
-import { Avatar } from '@/components/Avatar';
+import { Avatar, avatarArt, avatarTone } from '@/components/Avatar';
 import { BigInput } from '@/components/BigInput';
 import { Button } from '@/components/Button';
+import { PressableScale } from '@/components/PressableScale';
 import { StepScreen } from '@/components/StepScreen';
 import { AVATAR_COUNT, USERNAME_MAX, USERNAME_MIN } from '@/config';
+import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import {
   checkUsername,
@@ -23,15 +25,13 @@ import {
 import { useAuth } from '@/lib/auth';
 import { goBack } from '@/lib/nav';
 import { isSupabaseConfigured } from '@/lib/supabase';
-import { floodPalette, radii, spacing, type GlowTone } from '@/theme';
+import { radii, spacing } from '@/theme';
 
 const copy = strings.join;
 const BANDS: AgeBand[] = ['under_16', '16_17', '18_22', '23_plus'];
 const AVATAR_IDS = Array.from({ length: AVATAR_COUNT }, (_, i) => i + 1);
 type Step = 'age' | 'name' | 'face' | 'password';
 const ORDER: Step[] = ['age', 'name', 'face', 'password'];
-
-const TONES: Record<Step, GlowTone> = { age: 'lilac', name: 'peri', face: 'orange', password: 'mint' };
 
 /**
  * The first half of joining: the account. The questions about you come right
@@ -41,12 +41,12 @@ export default function JoinScreen() {
   const pathname = usePathname();
   const { signUp } = useAuth();
   const [step, setStep] = useState<Step>('age');
-  const palette = floodPalette(TONES[step]);
+  const theme = useTheme();
   const [band, setBand] = useState<AgeBand | null>(null);
   const [username, setUsername] = useState('');
   const [checkedName, setCheckedName] = useState('');
   const [ideasRound, setIdeasRound] = useState(0);
-  const [avatarId, setAvatarId] = useState(1);
+  const [avatarId, setAvatarId] = useState(5);
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -121,7 +121,8 @@ export default function JoinScreen() {
   if (step === 'age') {
     return (
       <StepScreen
-        tone={TONES.age}
+        tone="orange"
+        art="face-6"
         step={number}
         onBack={back}
         title={strings.age.title}
@@ -133,9 +134,9 @@ export default function JoinScreen() {
             onPress={() => (band === 'under_16' ? router.push('/not-yet') : setStep('name'))}
           />
         }>
-        <View accessibilityRole="radiogroup" style={styles.pills}>
+        <View accessibilityRole="radiogroup" style={styles.rows}>
           {BANDS.map((option) => (
-            <PillAnswer
+            <RowAnswer
               key={option}
               label={strings.age.bands[option]}
               selected={option === band}
@@ -159,7 +160,8 @@ export default function JoinScreen() {
     const wrong = status === 'invalid' || rejected;
     return (
       <StepScreen
-        tone={TONES.name}
+        tone="peri"
+        art="peri"
         step={number}
         onBack={back}
         title={copy.name.title}
@@ -169,7 +171,7 @@ export default function JoinScreen() {
           <>
             {unreachable ? (
               <>
-                <AppText variant="label" color={palette.danger} accessibilityLiveRegion="polite">
+                <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
                   {strings.common.offline}
                 </AppText>
                 <Button variant="secondary" label={strings.common.retry} onPress={() => check.refetch()} />
@@ -190,6 +192,11 @@ export default function JoinScreen() {
           help={wrong ? undefined : said}
           error={wrong ? said : undefined}
         />
+        {suggestions.length > 0 && !rejected ? (
+          <AppText color={theme.textSecondary} style={styles.ideasLabel}>
+            {copy.name.ideas}
+          </AppText>
+        ) : null}
         <View style={styles.chips}>
           {suggestions.map((name) => (
             <TagAnswer key={name} label={name} selected={name === username} onPress={() => setUsername(name)} />
@@ -199,8 +206,8 @@ export default function JoinScreen() {
               onPress={() => setIdeasRound(ideasRound + 1)}
               accessibilityRole="button"
               accessibilityLabel={copy.name.more}
-              style={[styles.shuffle, { backgroundColor: palette.wash }]}>
-              <Shuffle size={19} color={palette.text} strokeWidth={2.4} />
+              style={[styles.shuffle, { backgroundColor: theme.wash }]}>
+              <Shuffle size={19} color={theme.text} strokeWidth={2.4} />
             </Pressable>
           )}
         </View>
@@ -211,26 +218,28 @@ export default function JoinScreen() {
   if (step === 'face') {
     return (
       <StepScreen
-        tone={TONES.face}
+        tone={avatarTone(avatarId)}
+        art={avatarArt(avatarId)}
         step={number}
         onBack={back}
         title={copy.face.title}
         subtitle={copy.face.body}
         footer={<Button label={copy.next} onPress={() => setStep('password')} />}>
-        <View style={styles.chosen}>
-          <Avatar id={avatarId} size={196} />
-        </View>
         <View accessibilityRole="radiogroup" style={styles.avatars}>
           {AVATAR_IDS.map((id) => (
-            <Pressable
+            <PressableScale
               key={id}
               onPress={() => setAvatarId(id)}
               accessibilityRole="radio"
               accessibilityLabel={strings.createAccount.avatarOption(id)}
               accessibilityState={{ selected: id === avatarId }}
-              style={[styles.avatar, { borderColor: id === avatarId ? palette.text : 'transparent' }]}>
-              <Avatar id={id} size={42} />
-            </Pressable>
+              outerStyle={styles.face}
+              style={[
+                styles.avatar,
+                { backgroundColor: theme.surface, borderColor: id === avatarId ? theme.primary : theme.border },
+              ]}>
+              <Avatar id={id} size={62} />
+            </PressableScale>
           ))}
         </View>
       </StepScreen>
@@ -239,7 +248,8 @@ export default function JoinScreen() {
 
   return (
     <StepScreen
-      tone={TONES.password}
+      tone="mint"
+      art="mint"
       step={number}
       onBack={submitting ? undefined : back}
       title={copy.password.title}
@@ -248,7 +258,7 @@ export default function JoinScreen() {
       footer={
         <>
           {formError ? (
-            <AppText variant="label" color={palette.danger} accessibilityLiveRegion="polite">
+            <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
               {formError}
             </AppText>
           ) : null}
@@ -280,11 +290,11 @@ export default function JoinScreen() {
               {[1, 2, 3].map((part) => (
                 <View
                   key={part}
-                  style={[styles.meterStep, { backgroundColor: part <= strengthSteps ? palette.text : palette.border }]}
+                  style={[styles.meterStep, { backgroundColor: part <= strengthSteps ? theme.primary : theme.border }]}
                 />
               ))}
             </View>
-            <AppText variant="label" color={palette.text}>
+            <AppText variant="label" color={theme.text}>
               {strings.createAccount.strength[strength]}
             </AppText>
           </View>
@@ -295,8 +305,8 @@ export default function JoinScreen() {
 }
 
 const styles = StyleSheet.create({
-  pills: {
-    gap: spacing.md,
+  rows: {
+    gap: spacing.sm + 2,
   },
   ideas: {
     gap: spacing.lg,
@@ -306,6 +316,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: spacing.sm + 2,
   },
+  ideasLabel: {
+    marginBottom: -spacing.sm,
+  },
   shuffle: {
     width: 46,
     height: 46,
@@ -313,19 +326,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chosen: {
-    alignItems: 'center',
-  },
   avatars: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'center',
-    rowGap: spacing.xs,
+    justifyContent: 'space-between',
+    rowGap: spacing.md,
+  },
+  face: {
+    width: '23%',
   },
   avatar: {
-    padding: 4,
-    borderWidth: 2.5,
-    borderRadius: 20,
+    height: 84,
+    borderWidth: 2,
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   meterRow: {
     flexDirection: 'row',

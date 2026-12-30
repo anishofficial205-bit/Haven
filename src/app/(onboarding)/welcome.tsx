@@ -1,75 +1,78 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import {
-  Animated,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Animated, Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
-import { Avatar } from '@/components/Avatar';
 import { Button } from '@/components/Button';
+import { Character, CharacterPreload, Pool } from '@/components/Character';
+import { Dots } from '@/components/Dots';
 import { WORDMARK } from '@/config';
-import { useDarkStatusBar } from '@/hooks/useFlood';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { PaletteContext } from '@/hooks/useTheme';
+import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
-import { floodPalette, spacing, type GlowTone } from '@/theme';
+import { fonts, spacing } from '@/theme';
 
 const copy = strings.welcome;
-/** One colour and one pair of faces for each little exchange. */
-const LOOKS: { tone: GlowTone; asks: number; answers: number }[] = [
-  { tone: 'lilac', asks: 6, answers: 1 },
-  { tone: 'pink', asks: 7, answers: 10 },
-  { tone: 'mint', asks: 2, answers: 12 },
-];
-const EVERY = 4200;
 
-/** The front door: the name, two characters working something out, two ways in. */
+/** The front door: the name, everyone together in one light, two ways in. */
 export default function WelcomeScreen() {
-  useDarkStatusBar();
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
-  const small = useWindowDimensions().height < 720;
-  const [at, setAt] = useState(0);
-  const look = LOOKS[at];
-  const palette = floodPalette(look.tone);
+  const { width, height } = useWindowDimensions();
+  const small = height < 720;
+  const crew = small ? 266 : Math.min(width + 34, 430);
+  const [enter] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
-    if (reduced) return;
-    const timer = setInterval(() => setAt((now) => (now + 1) % LOOKS.length), EVERY);
-    return () => clearInterval(timer);
-  }, [reduced]);
+    if (reduced) {
+      enter.setValue(1);
+      return;
+    }
+    const rise = Animated.spring(enter, {
+      toValue: 1,
+      damping: 16,
+      stiffness: 120,
+      mass: 1,
+      useNativeDriver: Platform.OS !== 'web',
+    });
+    rise.start();
+    return () => rise.stop();
+  }, [enter, reduced]);
 
   return (
-    <PaletteContext value={palette}>
+    <View style={styles.fill}>
+      <Dots />
+      <CharacterPreload />
       <ScrollView
-        style={{ backgroundColor: palette.background }}
         contentContainerStyle={[
           styles.page,
           { paddingTop: insets.top + spacing.lg, paddingBottom: insets.bottom + spacing.sm },
         ]}>
-        <AppText style={[styles.wordmark, small && styles.smallWordmark]} accessibilityRole="header">
+        <AppText style={styles.wordmark} accessibilityRole="header">
           {WORDMARK}
+          <AppText style={styles.wordmark} color={theme.primary}>
+            .
+          </AppText>
         </AppText>
-        <Exchange
-          key={at}
-          asks={look.asks}
-          answers={look.answers}
-          lines={copy.exchanges[at]}
-          still={reduced}
-          small={small}
-        />
+        <View style={styles.scene}>
+          <Pool tone="lilac" size={crew * 1.35} style={styles.pool} />
+          <Animated.View
+            style={{
+              opacity: enter.interpolate({ inputRange: [0, 0.5], outputRange: [0, 1], extrapolate: 'clamp' }),
+              transform: [{ scale: enter.interpolate({ inputRange: [0, 1], outputRange: [0.86, 1] }) }],
+            }}>
+            <Character name="crew" size={crew} />
+          </Animated.View>
+        </View>
         <View style={styles.words}>
-          <AppText variant="title" style={styles.tagline}>
+          <AppText variant="display" style={styles.tagline}>
             {copy.title}
           </AppText>
-          <AppText color={palette.textSecondary}>{copy.promise}</AppText>
+          <AppText color={theme.textSecondary} style={styles.promise}>
+            {copy.promise}
+          </AppText>
         </View>
         <View style={styles.actions}>
           <Button label={copy.join} onPress={() => router.push('/join')} />
@@ -77,171 +80,48 @@ export default function WelcomeScreen() {
           <Button variant="text" label={strings.helplines.link} onPress={() => router.push('/helplines')} />
         </View>
       </ScrollView>
-    </PaletteContext>
-  );
-}
-
-/** Someone asks, someone answers. Two faces, two bubbles. */
-function Exchange({
-  asks,
-  answers,
-  lines,
-  still,
-  small,
-}: {
-  asks: number;
-  answers: number;
-  lines: readonly string[];
-  still: boolean;
-  small: boolean;
-}) {
-  const face = small ? 136 : 184;
-  return (
-    <View
-      style={[styles.scene, small && styles.smallScene]}
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={lines.join(' ')}>
-      <Pop still={still} delay={0} style={styles.left}>
-        <Avatar id={asks} size={face} />
-      </Pop>
-      <Pop still={still} delay={250} style={[styles.leftBubble, small && { left: 82, top: 4 }]}>
-        <View style={[styles.bubble, styles.asks]}>
-          <AppText variant="title" color="#0C0C0C" style={styles.said}>
-            {lines[0]}
-          </AppText>
-        </View>
-      </Pop>
-      <Pop still={still} delay={900} style={styles.right}>
-        <Avatar id={answers} size={face} />
-      </Pop>
-      <Pop still={still} delay={1250} style={[styles.rightBubble, small && { right: 82, bottom: 44 }]}>
-        <View style={[styles.bubble, styles.answers]}>
-          <AppText variant="title" color="#FFFFFF" style={styles.said}>
-            {lines[1]}
-          </AppText>
-        </View>
-      </Pop>
     </View>
   );
 }
 
-function Pop({
-  still,
-  delay,
-  style,
-  children,
-}: {
-  still: boolean;
-  delay: number;
-  style: StyleProp<ViewStyle>;
-  children: React.ReactNode;
-}) {
-  const [enter] = useState(() => new Animated.Value(still ? 1 : 0));
-  useEffect(() => {
-    if (still) {
-      enter.setValue(1);
-      return;
-    }
-    const pop = Animated.spring(enter, {
-      toValue: 1,
-      delay,
-      damping: 15,
-      stiffness: 190,
-      mass: 0.9,
-      useNativeDriver: false,
-    });
-    pop.start();
-    return () => pop.stop();
-  }, [enter, delay, still]);
-  return (
-    <Animated.View
-      style={[
-        style,
-        {
-          opacity: enter.interpolate({ inputRange: [0, 0.4], outputRange: [0, 1], extrapolate: 'clamp' }),
-          transform: [{ scale: enter.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }) }],
-        },
-      ]}>
-      {children}
-    </Animated.View>
-  );
-}
-
 const styles = StyleSheet.create({
+  fill: {
+    flex: 1,
+  },
   page: {
     flexGrow: 1,
-    paddingHorizontal: spacing.lg + 4,
-    gap: spacing.lg,
+    paddingHorizontal: spacing.lg,
     overflow: 'hidden',
   },
-  wordmark: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 78,
-    lineHeight: 84,
-    letterSpacing: -5,
-    marginLeft: -5,
-  },
-  smallWordmark: {
-    fontSize: 58,
-    lineHeight: 62,
-    letterSpacing: -3.6,
-    marginLeft: -3,
-  },
-  smallScene: {
-    minHeight: 206,
-  },
   scene: {
-    flex: 1,
-    minHeight: 300,
-    maxHeight: 400,
+    flexGrow: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: -1,
   },
-  left: {
+  pool: {
     position: 'absolute',
-    left: -58,
-    top: 0,
   },
-  leftBubble: {
-    position: 'absolute',
-    left: 112,
-    top: 14,
-  },
-  right: {
-    position: 'absolute',
-    right: -58,
-    bottom: 0,
-  },
-  rightBubble: {
-    position: 'absolute',
-    right: 112,
-    bottom: 74,
-  },
-  bubble: {
-    maxWidth: 218,
-    borderRadius: 26,
-    paddingHorizontal: 18,
-    paddingVertical: 13,
-  },
-  asks: {
-    backgroundColor: '#FFFFFF',
-    borderBottomLeftRadius: 6,
-  },
-  answers: {
-    backgroundColor: '#0C0C0C',
-    borderBottomRightRadius: 6,
-  },
-  said: {
-    fontSize: 22,
-    lineHeight: 27,
-    letterSpacing: -0.7,
+  wordmark: {
+    fontFamily: fonts.extrabold,
+    fontSize: 30,
+    lineHeight: 36,
+    letterSpacing: -1.8,
+    textAlign: 'center',
   },
   words: {
-    gap: spacing.xs + 2,
+    gap: spacing.sm,
+    paddingBottom: spacing.lg,
   },
   tagline: {
-    fontSize: 25,
-    lineHeight: 29,
-    letterSpacing: -1,
+    fontSize: 31,
+    lineHeight: 34,
+    letterSpacing: -1.4,
+    textAlign: 'center',
+  },
+  promise: {
+    textAlign: 'center',
+    fontSize: 15,
   },
   actions: {
     gap: spacing.sm + 2,

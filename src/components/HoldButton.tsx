@@ -62,7 +62,7 @@ export function HoldButton({ label, holdingLabel, doneLabel, done, onDone }: Pro
       accessibilityActions={[{ name: 'activate' }]}
       onAccessibilityAction={onDone}
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-      style={[styles.button, { borderColor: theme.primary }]}>
+      style={[styles.button, { borderColor: theme.primary, backgroundColor: `${theme.primary}2E` }]}>
       {words(theme.text)}
       <Animated.View
         style={[

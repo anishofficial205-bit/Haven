@@ -26,9 +26,7 @@
   .l1 { left: -3px; top: 170px; height: 32px } .l2 { left: -3px; top: 232px; height: 62px } .l3 { left: -3px; top: 308px; height: 62px } .r1 { right: -3px; top: 262px; height: 98px }
   .screen { position: relative; width: 393px; height: 852px; border-radius: 55px; overflow: hidden; background: #050506; isolation: isolate }
   iframe { display: block; width: 100%; height: 100%; border: 0; background: #050506 }
-  .over { position: absolute; left: 0; right: 0; pointer-events: none; color: #fff; transition: filter .3s }
-  /* A bright app screen: turn the clock, battery and home bar black. */
-  .dark-ink .time, .dark-ink .status svg, .dark-ink .home { filter: brightness(0) }
+  .over { position: absolute; left: 0; right: 0; pointer-events: none; color: #fff }
   .status { top: 0; height: 54px; font: 600 17px/1 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif }
   .time { position: absolute; left: 34px; width: 70px; top: 21px; text-align: center; letter-spacing: -.02em }
   .status svg { position: absolute; right: 32px; top: 21px }
@@ -72,10 +70,6 @@
     const now = new Date();
     document.getElementById('time').textContent = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
   };
-  addEventListener('message', (event) => {
-    if (event.origin !== location.origin || !event.data?.statusBar) return;
-    document.getElementById('phone').classList.toggle('dark-ink', event.data.statusBar === 'dark');
-  });
   setInterval(tick, 5000);
   tick();
 </script>

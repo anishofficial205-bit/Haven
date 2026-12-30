@@ -91,8 +91,10 @@ Adding `?reset` to the link clears this browser's data, for the next person at a
 
 ## Joining
 
-Signing up and in use `StepScreen`: one question per screen on one flat colour (`floodPalette`), near-black
-text and buttons, no dots, cards, glow or yellow. Answer shapes live in `Answers.tsx`. The account half is
+Signing up and in use `StepScreen`: a glow header holding the question with a character leaning in, answers
+below on the black dots. Moving on slides the header away like a card. Two or more short answers with pictures
+use `TileAnswer` and a header without a character; longer lists use `RowAnswer` or `TagAnswer`. The 3D
+characters are pictures in `assets/characters`, drawn by `Character`; `Avatar` uses face-1 to face-12. The account half is
 `(onboarding)/join.tsx`; the personal half is `consent.tsx` + `PersonalSteps`. Answers are kept on the phone
 only (`src/lib/answers.ts`, which lists what each one changes) and edited from Profile. No question may be
 added that changes nothing. The recovery code is no longer part of joining; it is optional in Settings.

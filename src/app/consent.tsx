@@ -4,9 +4,12 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
-import { Avatar } from '@/components/Avatar';
+import { Pool } from '@/components/Character';
+import { Avatar, avatarTone } from '@/components/Avatar';
 import { Button } from '@/components/Button';
 import { ExitPractice, type PracticeStage } from '@/components/ExitPractice';
+import { Dots } from '@/components/Dots';
+import { Glow } from '@/components/Glow';
 import { HoldButton } from '@/components/HoldButton';
 import { PERSONAL_COUNT, PersonalSteps } from '@/components/PersonalSteps';
 import { StepScreen } from '@/components/StepScreen';
@@ -16,7 +19,7 @@ import { forYou, NO_ANSWERS, useAnswers } from '@/lib/answers';
 import { useAuth } from '@/lib/auth';
 import { scenarios } from '@/lib/scenarios';
 import { useSpaces } from '@/lib/spaces';
-import { radii, shades, spacing, type GlowTone } from '@/theme';
+import { spacing, type GlowTone } from '@/theme';
 
 const copy = strings.join;
 /** The account questions before this one: age, name, face, password. */
@@ -29,6 +32,7 @@ const ACCOUNT_STEPS = 4;
  */
 export default function ConsentScreen() {
   const { profile, acceptConsent } = useAuth();
+  const theme = useTheme();
   const answers = useAnswers();
   const [part, setPart] = useState<'personal' | 'exit' | 'deal' | 'ready'>('personal');
   const [resumeAt, setResumeAt] = useState(0);
@@ -41,7 +45,6 @@ export default function ConsentScreen() {
   if (part === 'personal') {
     return (
       <PersonalSteps
-        username={username}
         initial={answers.data}
         firstStep={ACCOUNT_STEPS + 1}
         startAt={resumeAt}
@@ -56,7 +59,8 @@ export default function ConsentScreen() {
   if (part === 'exit') {
     return (
       <StepScreen
-        tone="mint"
+        tone="orange"
+        art="face-6"
         step={11}
         title={copy.exit.title}
         subtitle={{ app: copy.exit.tap, calculator: copy.exit.hold, done: copy.exit.done }[practice]}
@@ -72,12 +76,13 @@ export default function ConsentScreen() {
     return (
       <StepScreen
         tone="lilac"
+        scene="five"
         step={12}
         title={copy.deal.title}
         onBack={() => setPart('exit')}
         footer={
           <>
-            <AppText variant="label" color={shades.lilac[7]} style={styles.center}>
+            <AppText variant="label" color={theme.textSecondary} style={styles.center}>
               {copy.deal.takeBack}
             </AppText>
             <HoldButton
@@ -94,10 +99,12 @@ export default function ConsentScreen() {
           </>
         }>
         {[copy.deal.ours, copy.deal.yours].map((side) => (
-          <View key={side.title} style={styles.side}>
-            <AppText variant="title">{side.title}</AppText>
+          <View key={side.title} style={[styles.side, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+            <AppText variant="heading">{side.title}</AppText>
             {side.points.map((point) => (
-              <AppText key={point}>{point}</AppText>
+              <AppText key={point} style={styles.point}>
+                {point}
+              </AppText>
             ))}
           </View>
         ))}
@@ -138,29 +145,31 @@ function Ready({ username, avatarId, onOpen }: { username: string; avatarId: num
   }
   if (answers.avoid.length > 0) {
     blocks.push({
-      tone: 'mint',
+      tone: 'pink',
       label: copy.ready.avoid,
       text: answers.avoid.map((warning) => strings.triggerWarnings[warning]).join(', '),
     });
   }
 
   return (
-    <View style={[styles.ready, { backgroundColor: theme.background, paddingTop: insets.top + spacing.xl }]}>
-      <ScrollView style={styles.fill} contentContainerStyle={styles.readyContent}>
-        <Avatar id={avatarId} size={96} />
+    <View style={styles.ready}>
+      <Dots />
+      <ScrollView
+        style={styles.fill}
+        contentContainerStyle={[styles.readyContent, { paddingTop: insets.top + spacing.lg }]}>
+        <View style={styles.stage}>
+          <Pool tone={avatarTone(avatarId)} size={360} style={styles.pool} />
+          <Avatar id={avatarId} size={200} />
+        </View>
         <AppText variant="display" accessibilityRole="header" style={styles.readyTitle}>
           {copy.ready.title(username)}
         </AppText>
         <View style={styles.blocks}>
           {blocks.map((block) => (
-            <View key={block.label} style={[styles.block, { backgroundColor: shades[block.tone][2] }]}>
-              <AppText variant="label" color={shades[block.tone][7]}>
-                {block.label}
-              </AppText>
-              <AppText variant="title" color={shades[block.tone][8]}>
-                {block.text}
-              </AppText>
-            </View>
+            <Glow key={block.label} tone={block.tone} style={styles.block}>
+              <AppText variant="label">{block.label}</AppText>
+              <AppText variant="title">{block.text}</AppText>
+            </Glow>
           ))}
         </View>
       </ScrollView>
@@ -184,33 +193,49 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   side: {
-    gap: spacing.sm + 2,
+    gap: spacing.sm - 2,
+    borderRadius: 24,
+    borderWidth: 1,
+    padding: spacing.lg - 2,
   },
   ready: {
     flex: 1,
   },
   readyContent: {
-    paddingHorizontal: spacing.lg + 4,
+    paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xl,
     gap: spacing.lg,
   },
+  stage: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 220,
+  },
+  pool: {
+    position: 'absolute',
+    top: -70,
+  },
+  point: {
+    fontSize: 15,
+    lineHeight: 21,
+  },
   readyTitle: {
-    fontSize: 38,
-    lineHeight: 41,
-    letterSpacing: -1.7,
+    fontSize: 31,
+    lineHeight: 34,
+    letterSpacing: -1.4,
+    textAlign: 'center',
   },
   blocks: {
     gap: spacing.sm + 2,
     paddingTop: spacing.sm,
   },
   block: {
-    borderRadius: radii.card,
     paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.lg - 3,
-    gap: spacing.xs,
+    paddingVertical: spacing.md + 2,
+    gap: 2,
   },
   readyFoot: {
-    paddingHorizontal: spacing.lg + 4,
+    paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     gap: spacing.md,
   },

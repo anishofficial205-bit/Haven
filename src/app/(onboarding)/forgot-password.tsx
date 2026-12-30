@@ -6,16 +6,16 @@ import { BigInput } from '@/components/BigInput';
 import { Button } from '@/components/Button';
 import { StepScreen } from '@/components/StepScreen';
 import { PASSWORD_MIN, USERNAME_MAX } from '@/config';
+import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { goBack } from '@/lib/nav';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
-import { floodPalette } from '@/theme';
 
 const copy = strings.forgotPassword;
 
 export default function ForgotPasswordScreen() {
   const pathname = usePathname();
-  const palette = floodPalette('peri');
+  const theme = useTheme();
   const [username, setUsername] = useState('');
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
@@ -44,6 +44,7 @@ export default function ForgotPasswordScreen() {
     return (
       <StepScreen
         tone="peri"
+        art="peri"
         title={copy.successTitle}
         subtitle={copy.successBody}
         footer={<Button label={copy.backToSignIn} onPress={() => router.replace('/sign-in')} />}>
@@ -61,7 +62,7 @@ export default function ForgotPasswordScreen() {
       footer={
         <>
           {error ? (
-            <AppText variant="label" color={palette.danger} accessibilityLiveRegion="polite">
+            <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
               {error}
             </AppText>
           ) : null}
@@ -96,7 +97,7 @@ export default function ForgotPasswordScreen() {
         autoComplete="new-password"
         help={strings.createAccount.passwordHelp}
       />
-      <AppText variant="label" color={palette.textSecondary}>
+      <AppText variant="label" color={theme.textSecondary}>
         {copy.lostCode}
       </AppText>
     </StepScreen>

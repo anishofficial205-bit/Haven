@@ -5,13 +5,15 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 type Props = Omit<PressableProps, 'style'> & {
   style?: StyleProp<ViewStyle>;
+  /** How the button takes up room in its row or grid: flex and percentage widths go here */
+  outerStyle?: StyleProp<ViewStyle>;
 };
 
 /**
  * A pressable that dips slightly when touched, like pushing a real button.
  * Stays still if the phone is set to reduce motion.
  */
-export function PressableScale({ style, onPressIn, onPressOut, children, ...rest }: Props) {
+export function PressableScale({ style, outerStyle, onPressIn, onPressOut, children, ...rest }: Props) {
   const [scale] = useState(() => new Animated.Value(1));
   const reduced = useReducedMotion();
 
@@ -23,6 +25,7 @@ export function PressableScale({ style, onPressIn, onPressOut, children, ...rest
   return (
     <Pressable
       {...rest}
+      style={outerStyle}
       onPressIn={(event) => {
         to(0.97);
         onPressIn?.(event);
