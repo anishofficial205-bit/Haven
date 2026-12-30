@@ -37,26 +37,102 @@ export const en = {
     hidePassword: 'Hide password',
   },
 
-  onboarding: {
-    slides: [
-      {
-        title: 'A place for the stuff nobody talks about',
-        body: "Consent, boundaries, and the grey areas in between. Practise what you'd say, share what happened, and hear from people your age.",
-      },
-      {
-        title: 'Built to keep you safe',
-        body: 'Tap the shield at the top to leave instantly: the app turns into a calculator. To come back, hold "=" for two seconds. Every reply is checked before anyone sees it, and helplines are always one tap away.',
-      },
-      {
-        title: "Nobody knows it's you",
-        body: 'No real names. No photos. No email, phone number or contacts. Just a username you make up, and even that stays hidden on everything you post.',
-      },
+  welcome: {
+    title: 'Say yes. Say no.\nGet good at both.',
+    body: 'A private place to practise the conversations nobody taught us.',
+    join: 'Create an account',
+    signIn: 'I have an account',
+    promise: 'No phone number. No email. No photos.',
+    /** Someone asks, someone answers, and the answer is respected. */
+    scenes: [
+      { place: 'After the fest', lines: ['Can I put this pic of us on my story?', 'Not that one.', 'Okay. You pick one?'] },
+      { place: "Riya's sangeet", lines: ['Come, give your uncle a hug!', 'Namaste, uncle!', 'Arre, namaste beta.'] },
+      { place: 'Walking home', lines: ['Can I hold your hand?', "Yeah. I'd like that.", 'Me too.'] },
     ],
-    slideProgress: (current: number, total: number) => `Slide ${current} of ${total}`,
-    skip: 'Skip',
-    next: 'Next',
-    getStarted: 'Get started',
-    haveAccount: 'I already have an account',
+  },
+
+  join: {
+    progress: (step: number, total: number) => `Step ${step} of ${total}`,
+    audience: {
+      you: 'Nobody else using the app can see this.',
+      nobody: 'Nobody can see this, not even us.',
+      phone: 'Stays on this phone. We never see it.',
+    },
+    ask: {
+      title: 'Can we ask you a few things?',
+      body: "Asking first is the whole idea here, so we'll start.",
+      willLabel: "We'd like",
+      will: ['Your age group', 'A made-up name and face', 'A password', "What you'd like to practise, if you want to say"],
+      neverLabel: "We'll never ask for",
+      never: ['Your real name or photos', 'Your phone number or email', 'Your contacts or location'],
+      yes: 'Yes, go ahead',
+      no: 'Not right now',
+    },
+    declined: {
+      title: 'Okay. No is a full answer.',
+      body: "You don't have to explain it, here or anywhere else. Nothing was saved. If you change your mind, we'll be here.",
+      back: 'Back to the start',
+    },
+    name: {
+      title: 'Make up a name',
+      body: "Something a friend wouldn't guess is you.",
+      ideas: 'Or take one of these',
+      more: 'Show other names',
+    },
+    face: {
+      title: 'Pick a face',
+      body: "Not yours. That's the point.",
+    },
+    password: {
+      title: 'Lock it',
+      body: "Pick a password you haven't used anywhere else.",
+    },
+    topics: {
+      title: 'What would you like to practise?',
+      body: "Pick any that sound familiar. We'll start you there.",
+      options: {
+        family: "Family who don't take no",
+        friends: 'Friends who push',
+        relationships: "Someone I'm seeing",
+        digital: 'Pics, chats and screenshots',
+        college_work: 'College or work',
+      },
+      skip: "I'd rather not say",
+    },
+    exit: {
+      title: 'Know your way out',
+      body: 'If someone walks in, one tap turns the app into a calculator.',
+      tap: 'Try it. Tap the shield.',
+      hold: 'Now hold = for two seconds to come back.',
+      done: "That's it. The shield is on every screen.",
+      skip: 'Skip this',
+    },
+    deal: {
+      title: 'A yes from both of us',
+      body: "Here's what we're agreeing to.",
+      ours: {
+        title: 'Our side',
+        points: [
+          'Everything you post says Anonymous.',
+          'We keep your made-up name, age group, face and what you do here. Never who you are.',
+          'Someone checks every reply before you see it.',
+        ],
+      },
+      yours: {
+        title: 'Your side',
+        points: [
+          "Tell your own story, not someone else's.",
+          'No names, numbers or screenshots.',
+          "Take no for an answer. Nobody here owes you a reason.",
+        ],
+      },
+      hold: 'Hold to say yes',
+      holding: 'Keep holding…',
+      agreed: 'Agreed',
+      takeBack: 'You can take it back any time: Settings, then delete account.',
+      welcome: (username: string) => `You're in, ${username}.`,
+      welcomeBody: 'Thanks for saying it out loud.',
+    },
   },
 
   age: {
@@ -77,8 +153,6 @@ export const en = {
   },
 
   createAccount: {
-    title: 'Make your account',
-    subtitle: 'No email, no phone number. Just a made-up name.',
     usernameLabel: 'Username',
     usernameHelp: "3–20 letters, numbers or underscores. Don't use your real name.",
     usernameChecking: 'Checking…',
@@ -86,7 +160,6 @@ export const en = {
     usernameInvalid: 'Use 3–20 letters, numbers or underscores only.',
     usernameTaken: 'Someone already has that one. Try one of these:',
     usernameBlocked: "That name isn't allowed here. Try one of these:",
-    avatarLabel: 'Pick an avatar',
     avatarHelp: 'Only you will ever see it.',
     avatarOption: (number: number) => `Avatar ${number}`,
     passwordLabel: 'Password',
@@ -114,6 +187,7 @@ export const en = {
 
   signIn: {
     title: 'Welcome back',
+    body: 'Use the name you made up when you joined.',
     usernameLabel: 'Username',
     passwordLabel: 'Password',
     submit: 'Sign in',
@@ -139,7 +213,6 @@ export const en = {
 
   consent: {
     title: 'Your data, your call',
-    intro: "Before you join, here's the short version.",
     points: [
       {
         title: 'What we keep',
@@ -163,8 +236,6 @@ export const en = {
       },
     ],
     readPolicy: 'Read the full policy',
-    checkbox: 'I understand how my data is protected',
-    submit: "I'm ready to join",
   },
 
   policy: {

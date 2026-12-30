@@ -1,21 +1,23 @@
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useState } from 'react';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
-import { FormScreen } from '@/components/FormScreen';
+import { StepScreen } from '@/components/StepScreen';
 import { TextField } from '@/components/TextField';
 import { USERNAME_MAX } from '@/config';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { isUsernameWellFormed } from '@/lib/account';
 import { useAuth } from '@/lib/auth';
+import { goBack } from '@/lib/nav';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
 const copy = strings.signIn;
 
 export default function SignInScreen() {
   const theme = useTheme();
+  const pathname = usePathname();
   const { signIn } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -38,8 +40,10 @@ export default function SignInScreen() {
   };
 
   return (
-    <FormScreen
+    <StepScreen
       title={copy.title}
+      subtitle={copy.body}
+      onBack={() => goBack(pathname)}
       footer={
         <>
           {error ? (
@@ -54,7 +58,7 @@ export default function SignInScreen() {
             onPress={onSubmit}
           />
           <Button variant="text" label={copy.forgot} onPress={() => router.push('/forgot-password')} />
-          <Button variant="text" label={copy.noAccount} onPress={() => router.replace('/age')} />
+          <Button variant="text" label={copy.noAccount} onPress={() => router.replace('/join')} />
         </>
       }>
       <TextField
@@ -72,6 +76,6 @@ export default function SignInScreen() {
         autoComplete="current-password"
         onSubmitEditing={onSubmit}
       />
-    </FormScreen>
+    </StepScreen>
   );
 }

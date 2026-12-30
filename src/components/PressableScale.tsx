@@ -1,19 +1,11 @@
-import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Animated, Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { useState } from 'react';
+import { Animated, Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 type Props = Omit<PressableProps, 'style'> & {
   style?: StyleProp<ViewStyle>;
 };
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setReduced).catch(() => {});
-    const listener = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduced);
-    return () => listener.remove();
-  }, []);
-  return reduced;
-}
 
 /**
  * A pressable that dips slightly when touched, like pushing a real button.

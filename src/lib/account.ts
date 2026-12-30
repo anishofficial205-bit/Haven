@@ -33,8 +33,9 @@ export async function suggestUsernames(wanted: string, isBlocked: boolean): Prom
   const candidates = new Set<string>();
   for (let i = 0; i < 12; i++) {
     // A blocked name can't be the base of a suggestion.
-    const base = isBlocked || clean.length < 2 ? `${pick(SUGGESTION_WORDS)}_${pick(['fox', 'owl', 'sky', 'moon', 'leaf'])}` : clean;
-    const candidate = i % 2 === 0 ? `${base}_${number()}` : `${pick(SUGGESTION_WORDS)}_${base}`;
+    const generic = isBlocked || clean.length < 2;
+    const base = generic ? `${pick(SUGGESTION_WORDS)}_${pick(['fox', 'owl', 'sky', 'moon', 'leaf'])}` : clean;
+    const candidate = i % 2 === 0 ? `${base}_${number()}` : generic ? base : `${pick(SUGGESTION_WORDS)}_${base}`;
     candidates.add(candidate.slice(0, USERNAME_MAX));
   }
   const free: string[] = [];

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
-import { FormScreen } from '@/components/FormScreen';
+import { StepScreen } from '@/components/StepScreen';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { formatRecoveryCode } from '@/lib/account';
@@ -21,22 +21,22 @@ export default function RecoveryCodeScreen() {
 
   if (!recoveryCode) {
     return (
-      <FormScreen
+      <StepScreen
+        step={6}
         title={copy.title}
         subtitle={copy.failed}
-        canGoBack={false}
         footer={<Button label={copy.continueAnyway} onPress={acknowledgeRecoveryCode} />}>
         {null}
-      </FormScreen>
+      </StepScreen>
     );
   }
 
   const formatted = formatRecoveryCode(recoveryCode);
   return (
-    <FormScreen
+    <StepScreen
+        step={6}
       title={copy.title}
       subtitle={copy.body}
-      canGoBack={false}
       footer={<Button label={copy.confirm} onPress={acknowledgeRecoveryCode} />}>
       <View style={[styles.codeBox, { backgroundColor: theme.surfaceAlt, borderColor: theme.primary }]}>
         <AppText variant="label" color={theme.textSecondary}>
@@ -57,7 +57,7 @@ export default function RecoveryCodeScreen() {
           setCopied(true);
         }}
       />
-    </FormScreen>
+    </StepScreen>
   );
 }
 

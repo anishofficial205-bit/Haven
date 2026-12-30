@@ -21,6 +21,7 @@ import {
   type Scenario,
   type ScenarioStatus,
 } from '@/lib/scenarios';
+import { byTopic, useTopics } from '@/lib/topics';
 import { FEATURE_TONE, radii, shades, spacing, tileGap } from '@/theme';
 
 const copy = strings.scenarios;
@@ -31,6 +32,7 @@ const open = (scenario: Scenario) => router.push({ pathname: '/scenario/[id]', p
 
 export default function ScenariosScreen() {
   const progress = useScenarioProgress();
+  const topics = useTopics();
   const [domain, setDomain] = useState<Domain | null>(null);
   const status = (scenario: Scenario) => statusOf(progress.data?.[scenario.id]);
 
@@ -39,7 +41,7 @@ export default function ScenariosScreen() {
     scenarios
       .filter((scenario) => status(scenario) === 'in_progress')
       .sort((a, b) => progress.data![b.id].updated_at.localeCompare(progress.data![a.id].updated_at))[0] ??
-    scenarios.find((scenario) => status(scenario) === 'new') ??
+    byTopic(scenarios, topics.data).find((scenario) => status(scenario) === 'new') ??
     scenarios[0];
   const listed = domain
     ? scenarios.filter((scenario) => scenario.domain === domain)

@@ -1,5 +1,7 @@
 /** Working title. The real name and logo are still to be decided. */
 export const APP_NAME = 'Consent App';
+/** Working logo text on the welcome and sign-in screens. */
+export const WORDMARK = 'haven';
 
 /** Bump this when the consent / privacy summary changes, so everyone sees it again. */
 export const CONSENT_VERSION = '1';

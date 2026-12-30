@@ -5,6 +5,7 @@ import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 import { CONSENT_VERSION } from '@/config';
 import { usernameToEmail, type AgeBand } from '@/lib/account';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { forgetTopics } from '@/lib/topics';
 
 export type Profile = {
   id: string;
@@ -135,6 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     async signOut() {
       await supabase.auth.signOut();
+      await forgetTopics();
       setShowRecovery(false);
       setRecoveryCode(null);
       queryClient.clear();
@@ -185,6 +187,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw error;
       // The account is gone; clear what this phone remembers of it.
       await supabase.auth.signOut({ scope: 'local' });
+      await forgetTopics();
       setShowRecovery(false);
       setRecoveryCode(null);
       queryClient.clear();

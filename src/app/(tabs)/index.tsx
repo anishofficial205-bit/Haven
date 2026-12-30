@@ -16,6 +16,7 @@ import { strings } from '@/i18n/en';
 import { useConfessionFeed, useConfessionOfTheDay, type PostCard } from '@/lib/posts';
 import { scenarios, statusOf, useScenarioProgress } from '@/lib/scenarios';
 import { useQuestionReplies, useSpaces, useWeeklyQuestions, type WeeklyQuestion } from '@/lib/spaces';
+import { byTopic, useTopics } from '@/lib/topics';
 import { FEATURE_TONE, radii, spacing, type Feature, tileGap } from '@/theme';
 
 const copy = strings.home;
@@ -36,6 +37,7 @@ const DOORS: { feature: Exclude<Feature, 'scenarios' | 'profile'>; route: '/conf
 export default function HomeScreen() {
   const theme = useTheme();
   const progress = useScenarioProgress();
+  const topics = useTopics();
   const spaces = useSpaces();
   const questions = useWeeklyQuestions();
   const pinned = useConfessionOfTheDay();
@@ -43,7 +45,7 @@ export default function HomeScreen() {
 
   // The scenario to offer: one you're in the middle of, else the first you haven't tried.
   const inProgress = scenarios.find((item) => statusOf(progress.data?.[item.id]) === 'in_progress');
-  const scenario = inProgress ?? scenarios.find((item) => statusOf(progress.data?.[item.id]) === 'new') ?? scenarios[0];
+  const scenario = inProgress ?? byTopic(scenarios, topics.data).find((item) => statusOf(progress.data?.[item.id]) === 'new') ?? scenarios[0];
 
   // The pinned question of a space you joined, else of the first space.
   const space = spaces.data?.find((item) => questions.data?.[item.id]);
