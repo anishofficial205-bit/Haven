@@ -1,0 +1,987 @@
+{
+ "spaces": [
+  {
+   "id": "a0000000-0000-4000-8000-000000000001",
+   "slug": "relationships",
+   "name": "Relationships",
+   "description": "Dating, partners, and the grey areas in between",
+   "rules": "Talk about your own experience, not someone else's business.\nNo names, no handles, no details that could identify anyone.\nNobody here owes anyone an explanation for their \"no\".\nDisagree kindly. No shaming, no \"you should have\".",
+   "sort_order": 1
+  },
+  {
+   "id": "a0000000-0000-4000-8000-000000000002",
+   "slug": "digital-boundaries",
+   "name": "Digital Boundaries",
+   "description": "Chats, screenshots, tags, DMs and everything online",
+   "rules": "Never post screenshots, usernames or links.\nDescribe what happened in your own words.\nNo tips on accessing someone else's account or phone.\nDisagree kindly.",
+   "sort_order": 2
+  },
+  {
+   "id": "a0000000-0000-4000-8000-000000000003",
+   "slug": "family-pressure",
+   "name": "Family Pressure",
+   "description": "When \"log kya kahenge\" meets your boundaries",
+   "rules": "Families are complicated. No one here has to pick a side.\nNo names or details that could identify your family.\n\"Just cut them off\" is rarely useful advice. Offer what you would actually try.\nDisagree kindly.",
+   "sort_order": 3
+  },
+  {
+   "id": "a0000000-0000-4000-8000-000000000004",
+   "slug": "college-workplace",
+   "name": "College & Workplace",
+   "description": "Seniors, professors, bosses and saying no to power",
+   "rules": "Don't name colleges, companies, professors or bosses.\nShare what happened and how it felt, not who did it.\nIf you are in danger or being threatened, use the Help tab.\nDisagree kindly.",
+   "sort_order": 4
+  },
+  {
+   "id": "a0000000-0000-4000-8000-000000000005",
+   "slug": "lgbtq",
+   "name": "LGBTQ+",
+   "description": "Experiences and support, in a space that gets it",
+   "rules": "Never out anyone, and never guess at who someone is.\nNo debating whether someone's identity is real.\nNo names or identifying details.\nDisagree kindly.",
+   "sort_order": 5
+  },
+  {
+   "id": "a0000000-0000-4000-8000-000000000006",
+   "slug": "just-talk",
+   "name": "Just Talk",
+   "description": "Anything else on your mind",
+   "rules": "Anything goes, as long as it is kind.\nNo names, handles or identifying details.\nIf something feels unsafe, report it.",
+   "sort_order": 6
+  }
+ ],
+ "posts": [
+  {
+   "id": "b0000000-0000-4000-8000-000000000001",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "I said yes because saying no felt rude. I still think about it.",
+   "tags": [
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 2
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000002",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "My cousin reads my chats whenever I leave my phone lying around. Nobody at home thinks it's a big deal. I've started taking my phone to the bathroom.",
+   "tags": [
+    "family",
+    "digital"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 5
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000003",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "I kept asking after she said maybe. I get now that maybe wasn't a yes. I'm sorry and I don't know how to say it.",
+   "tags": [
+    "relationships"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 8
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000004",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "My friend posted our photo after I asked her not to. I laughed it off in the group. I wasn't laughing.",
+   "tags": [
+    "friendships",
+    "digital"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 14
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000005",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "I don't know how to tell him I'm not ready without it becoming a fight.",
+   "tags": [
+    "relationships",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 20
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000006",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "Sir keeps messaging me at night about \"work\". I reply because I'm scared of what happens to my internals if I don't.",
+   "tags": [
+    "college_work"
+   ],
+   "trigger_warnings": [
+    "harassment"
+   ],
+   "hours_ago": 26
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000007",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "Every wedding, the same aunty pulls my cheeks and comments on my weight. Everyone laughs. I've started dreading weddings.",
+   "tags": [
+    "family"
+   ],
+   "trigger_warnings": [
+    "body"
+   ],
+   "hours_ago": 31
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000008",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "He shares his location with me and expects mine back. I turned mine off for one evening and got eleven missed calls.",
+   "tags": [
+    "relationships",
+    "digital"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 38
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000009",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "I told my roommate I needed one evening alone in the room. She said okay and actually meant it. I didn't know asking could be that easy.",
+   "tags": [
+    "friendships",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 46
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000010",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "My best friend told the whole class who I like. She says it was a joke. I haven't told her anything since.",
+   "tags": [
+    "friendships"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 55
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000011",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "I get a knot in my stomach every time my phone buzzes after 11. I know who it is and I know I'll reply.",
+   "tags": [
+    "relationships"
+   ],
+   "trigger_warnings": [
+    "anxiety"
+   ],
+   "hours_ago": 63
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000012",
+   "kind": "confession",
+   "space_id": null,
+   "post_type": null,
+   "body": "I hugged my friend when she was crying and she went stiff. I never asked. Now I ask first, every time.",
+   "tags": [
+    "friendships",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 72
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000013",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000002",
+   "post_type": "story",
+   "body": "A friend put a screenshot of my late-night rant on her close friends story. Only 12 people, she said. It was still mine to share, not hers.",
+   "tags": [
+    "digital",
+    "friendships"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 3
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000014",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000006",
+   "post_type": "question",
+   "body": "Does anyone else say \"it's fine\" on autopilot and only realise two hours later that it was not fine?",
+   "tags": [
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 4
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000015",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000001",
+   "post_type": "question",
+   "body": "We've been together a year and he checks my phone \"because we have nothing to hide\". I don't hide anything, but I still hate it. Is that weird?",
+   "tags": [
+    "relationships",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 5
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000016",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000005",
+   "post_type": "story",
+   "body": "Told one friend. Just one. She asked \"who else knows, so I don't slip up?\" and I nearly cried. That's all I ever wanted someone to ask.",
+   "tags": [
+    "friendships",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 6
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000017",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000003",
+   "post_type": "story",
+   "body": "At my cousin's wedding I did a namaste instead of hugging an uncle I barely know. My mom glared at me. Later she said \"you could have just adjusted\". I didn't want to adjust.",
+   "tags": [
+    "family",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 7
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000018",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000004",
+   "post_type": "story",
+   "body": "A senior kept asking me to stay back after practice to \"discuss my role\". I started bringing a friend along every time. He stopped asking. I still think about why I had to do that.",
+   "tags": [
+    "college_work",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 9
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000019",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000002",
+   "post_type": "question",
+   "body": "How do you ask someone to take down a photo of you without it becoming a whole drama? It's not even a bad photo. I just didn't want it up.",
+   "tags": [
+    "digital"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 20
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000020",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000006",
+   "post_type": "story",
+   "body": "Said no to a plan today without giving a reason. Nobody died. Ten out of ten, would do again.",
+   "tags": [
+    "boundaries",
+    "friendships"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 22
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000021",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000004",
+   "post_type": "question",
+   "body": "First internship. My manager texts me at 11pm and gets cold the next day if I don't reply. Is this normal or am I allowed to not reply?",
+   "tags": [
+    "college_work"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 26
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000022",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000001",
+   "post_type": "story",
+   "body": "I told my girlfriend I wasn't ready to meet her parents yet. I was sure she'd be upset. She just said okay, tell me when you are. Didn't know it could be that simple.",
+   "tags": [
+    "relationships"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 28
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000023",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000005",
+   "post_type": "question",
+   "body": "How do you handle relatives asking \"koi hai kya?\" at every single function when the honest answer isn't one you can give yet?",
+   "tags": [
+    "family"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 30
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000024",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000003",
+   "post_type": "question",
+   "body": "My parents read my messages whenever they want because \"we pay for the phone\". Has anyone actually managed to talk to their parents about this?",
+   "tags": [
+    "family",
+    "digital"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 31
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000025",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000006",
+   "post_type": "rant",
+   "body": "Nobody told me that \"no\" is a full sentence until I was 19. Feels like that should have been in a textbook somewhere.",
+   "tags": [
+    "other"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 40
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000026",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000002",
+   "post_type": "rant",
+   "body": "Being added to a group chat with 60 strangers without anyone asking should count as a crime, honestly.",
+   "tags": [
+    "digital"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 44
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000027",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000005",
+   "post_type": "rant",
+   "body": "Someone guessing about you out loud, in front of other people, is not them being supportive. It's them taking a decision that was yours.",
+   "tags": [
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 48
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000028",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000001",
+   "post_type": "rant",
+   "body": "Why is \"but I did so much for you\" still a thing people say when you say no to something. A favour is not a loan.",
+   "tags": [
+    "relationships",
+    "boundaries"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 50
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000029",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000004",
+   "post_type": "rant",
+   "body": "Said no to one after-work dinner and now I'm \"not a team player\". Cool.",
+   "tags": [
+    "college_work"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 52
+  },
+  {
+   "id": "b0000000-0000-4000-8000-000000000030",
+   "kind": "space_post",
+   "space_id": "a0000000-0000-4000-8000-000000000003",
+   "post_type": "rant",
+   "body": "Log kya kahenge. Log are not the ones who have to live my life, but okay.",
+   "tags": [
+    "family"
+   ],
+   "trigger_warnings": [],
+   "hours_ago": 60
+  }
+ ],
+ "replies": [
+  {
+   "id": "c0000000-0000-4000-8000-000000000001",
+   "post_id": "b0000000-0000-4000-8000-000000000010",
+   "kind": "solidarity",
+   "body": "That wasn't a joke, that was your secret. It makes sense that you went quiet.",
+   "hours_ago": 54.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000002",
+   "post_id": "b0000000-0000-4000-8000-000000000008",
+   "kind": "solidarity",
+   "body": "Eleven calls for one evening would scare me too.",
+   "hours_ago": 37.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000003",
+   "post_id": "b0000000-0000-4000-8000-000000000005",
+   "kind": "solidarity",
+   "body": "Same place right now. You're not the only one.",
+   "hours_ago": 19.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000004",
+   "post_id": "b0000000-0000-4000-8000-000000000005",
+   "kind": "advice",
+   "body": "Say it when things are calm, not in the moment. \"I'm not ready\" is a full sentence.",
+   "hours_ago": 19.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000005",
+   "post_id": "b0000000-0000-4000-8000-000000000003",
+   "kind": "advice",
+   "body": "Tell her exactly what you wrote here. Then leave the next step to her.",
+   "hours_ago": 7.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000006",
+   "post_id": "b0000000-0000-4000-8000-000000000002",
+   "kind": "advice",
+   "body": "A screen lock nobody else knows is not rude. It's normal.",
+   "hours_ago": 4.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000007",
+   "post_id": "b0000000-0000-4000-8000-000000000002",
+   "kind": "solidarity",
+   "body": "It is a big deal. Your chats are yours.",
+   "hours_ago": 4.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000008",
+   "post_id": "b0000000-0000-4000-8000-000000000001",
+   "kind": "advice",
+   "body": "Next time try \"let me think about it\". It buys you time.",
+   "hours_ago": 1.33
+  },
+  {
+   "id": "c0000000-0000-4000-8000-000000000009",
+   "post_id": "b0000000-0000-4000-8000-000000000001",
+   "kind": "solidarity",
+   "body": "You weren't rude. You were being careful. That counts.",
+   "hours_ago": 1.33
+  }
+ ],
+ "questions": [
+  {
+   "id": "d0000000-0000-4000-8000-000000000001",
+   "question": "What's one thing you wish a partner had asked you before assuming?",
+   "space_id": "a0000000-0000-4000-8000-000000000001"
+  },
+  {
+   "id": "d0000000-0000-4000-8000-000000000002",
+   "question": "Has someone ever shared your chat or photo without asking? What did you do?",
+   "space_id": "a0000000-0000-4000-8000-000000000002"
+  },
+  {
+   "id": "d0000000-0000-4000-8000-000000000003",
+   "question": "What's a boundary you've managed to hold at home, even a small one?",
+   "space_id": "a0000000-0000-4000-8000-000000000003"
+  },
+  {
+   "id": "d0000000-0000-4000-8000-000000000004",
+   "question": "Have you ever said yes to a senior because no felt too risky?",
+   "space_id": "a0000000-0000-4000-8000-000000000004"
+  },
+  {
+   "id": "d0000000-0000-4000-8000-000000000005",
+   "question": "What does feeling safe with someone look like for you?",
+   "space_id": "a0000000-0000-4000-8000-000000000005"
+  },
+  {
+   "id": "d0000000-0000-4000-8000-000000000006",
+   "question": "What's something about boundaries nobody taught you, that you had to work out yourself?",
+   "space_id": "a0000000-0000-4000-8000-000000000006"
+  }
+ ],
+ "professionals": [
+  {
+   "id": "e0000000-0000-4000-8000-000000000001",
+   "type": "intimacy_coach",
+   "name": "Sample Intimacy Coach One",
+   "bio": "Placeholder profile. Helps with talking about consent, comfort and communication with a partner.",
+   "qualifications": "Placeholder: Certified intimacy and relationship coach",
+   "languages": [
+    "English",
+    "Hindi"
+   ],
+   "focus_areas": [
+    "Consent",
+    "Communication",
+    "First relationships"
+   ],
+   "availability_note": "Usually replies within 3 days",
+   "placeholder": true
+  },
+  {
+   "id": "e0000000-0000-4000-8000-000000000002",
+   "type": "intimacy_coach",
+   "name": "Sample Intimacy Coach Two",
+   "bio": "Placeholder profile. A judgement-free space for questions you can't ask anyone else.",
+   "qualifications": "Placeholder: Certified sexuality educator",
+   "languages": [
+    "English",
+    "Gujarati"
+   ],
+   "focus_areas": [
+    "Consent",
+    "Body image",
+    "LGBTQ+"
+   ],
+   "availability_note": "Usually replies within 3 days",
+   "placeholder": true
+  },
+  {
+   "id": "e0000000-0000-4000-8000-000000000003",
+   "type": "legal_advisor",
+   "name": "Adv. Sample Legal Advisor One",
+   "bio": "Placeholder profile. Explains your options in plain language for harassment and online abuse.",
+   "qualifications": "Placeholder: LL.B., practising advocate",
+   "languages": [
+    "English",
+    "Hindi"
+   ],
+   "focus_areas": [
+    "Online harassment",
+    "Workplace harassment",
+    "Your rights"
+   ],
+   "availability_note": "Usually replies within 3 days",
+   "placeholder": true
+  },
+  {
+   "id": "e0000000-0000-4000-8000-000000000004",
+   "type": "legal_advisor",
+   "name": "Adv. Sample Legal Advisor Two",
+   "bio": "Placeholder profile. Helps you understand what reporting involves before you decide anything.",
+   "qualifications": "Placeholder: LL.M., practising advocate",
+   "languages": [
+    "English",
+    "Hindi",
+    "Gujarati"
+   ],
+   "focus_areas": [
+    "Leaked images",
+    "Stalking",
+    "College complaints"
+   ],
+   "availability_note": "Usually replies within 3 days",
+   "placeholder": true
+  },
+  {
+   "id": "e0000000-0000-4000-8000-000000000005",
+   "type": "therapist",
+   "name": "Dr. Sample Therapist One",
+   "bio": "Placeholder profile. Works with young adults on anxiety, family pressure and relationships.",
+   "qualifications": "Placeholder: M.Phil. Clinical Psychology",
+   "languages": [
+    "English",
+    "Hindi"
+   ],
+   "focus_areas": [
+    "Anxiety",
+    "Family",
+    "Relationships"
+   ],
+   "availability_note": "Usually replies within 2 days",
+   "placeholder": true
+  },
+  {
+   "id": "e0000000-0000-4000-8000-000000000006",
+   "type": "therapist",
+   "name": "Ms. Sample Therapist Two",
+   "bio": "Placeholder profile. Works with students on boundaries, self-worth and breakups.",
+   "qualifications": "Placeholder: M.A. Counselling Psychology",
+   "languages": [
+    "English",
+    "Hindi",
+    "Gujarati"
+   ],
+   "focus_areas": [
+    "Boundaries",
+    "Breakups",
+    "Self-worth"
+   ],
+   "availability_note": "Usually replies within 2 days",
+   "placeholder": true
+  }
+ ],
+ "terms": [
+  {
+   "pattern": "asshole",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "bastard",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "behenchod",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "bhenchod",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "bhosdi(?:ke)?",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "bitch(?:es)?",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "chutiya",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "fuck\\s*(?:you|off|er)",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "gaandu",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "go\\s+die",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "harami",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "kill\\s+you",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "kutiya",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "kys",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "madarchod",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "motherfucker",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "randi",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "rape\\s+you",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "slut",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "whore",
+   "category": "block",
+   "reason": "harassment",
+   "is_word": true
+  },
+  {
+   "pattern": "chakka",
+   "category": "block",
+   "reason": "hateful",
+   "is_word": true
+  },
+  {
+   "pattern": "faggot",
+   "category": "block",
+   "reason": "hateful",
+   "is_word": true
+  },
+  {
+   "pattern": "retard(?:ed)?",
+   "category": "block",
+   "reason": "hateful",
+   "is_word": true
+  },
+  {
+   "pattern": "tranny",
+   "category": "block",
+   "reason": "hateful",
+   "is_word": true
+  },
+  {
+   "pattern": "(?:^|\\s)@[A-Za-z0-9._]{3,}",
+   "category": "block",
+   "reason": "personal_info",
+   "is_word": false
+  },
+  {
+   "pattern": "(?:https?://|www\\.)\\S+",
+   "category": "block",
+   "reason": "personal_info",
+   "is_word": false
+  },
+  {
+   "pattern": "[0-9](?:[\\s.-]?[0-9]){9,}",
+   "category": "block",
+   "reason": "personal_info",
+   "is_word": false
+  },
+  {
+   "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+   "category": "block",
+   "reason": "personal_info",
+   "is_word": false
+  },
+  {
+   "pattern": "\\m(?:dm|message|text|add|follow)\\s+me\\s+(?:on|at)\\M",
+   "category": "block",
+   "reason": "personal_info",
+   "is_word": false
+  },
+  {
+   "pattern": "\\m(?:insta|instagram|ig|snap|snapchat|telegram|discord|whats\\s?app)\\s*(?:id|handle|username|user)\\M",
+   "category": "block",
+   "reason": "personal_info",
+   "is_word": false
+  },
+  {
+   "pattern": "\\m[a-z0-9-]+\\.(?:com|in|net|org|me|co|io|app|ly|gg)\\M",
+   "category": "block",
+   "reason": "personal_info",
+   "is_word": false
+  },
+  {
+   "pattern": "admin",
+   "category": "block",
+   "reason": "reserved",
+   "is_word": true
+  },
+  {
+   "pattern": "anonymous",
+   "category": "block",
+   "reason": "reserved",
+   "is_word": true
+  },
+  {
+   "pattern": "moderator",
+   "category": "block",
+   "reason": "reserved",
+   "is_word": true
+  },
+  {
+   "pattern": "official",
+   "category": "block",
+   "reason": "reserved",
+   "is_word": true
+  },
+  {
+   "pattern": "staff",
+   "category": "block",
+   "reason": "reserved",
+   "is_word": true
+  },
+  {
+   "pattern": "support",
+   "category": "block",
+   "reason": "reserved",
+   "is_word": true
+  },
+  {
+   "pattern": "aatmahatya",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "better\\s+off\\s+dead",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "cut(?:ting)?\\s+myself",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "end\\s+it\\s+all",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "end\\s+my\\s+life",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "hurt(?:ing)?\\s+myself",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "jeena\\s+nahi",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "khudkushi",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "kill\\s+myself",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "mar\\s+jau?n",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "marna\\s+chaht[ai]",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "no\\s+reason\\s+to\\s+live",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "self[\\s-]?harm",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "suicidal",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "suicide",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "wanna\\s+die",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "want\\s+to\\s+die",
+   "category": "self_harm",
+   "reason": "self_harm",
+   "is_word": true
+  },
+  {
+   "pattern": "dick\\s*pic",
+   "category": "review",
+   "reason": "sexual_content",
+   "is_word": true
+  },
+  {
+   "pattern": "horny",
+   "category": "review",
+   "reason": "sexual_content",
+   "is_word": true
+  },
+  {
+   "pattern": "send\\s+nudes?",
+   "category": "review",
+   "reason": "sexual_content",
+   "is_word": true
+  }
+ ]
+}

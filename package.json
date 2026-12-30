@@ -61,7 +61,10 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test:db": "node supabase/tests/security.test.mjs",
-    "deploy:web": "expo export -p web && npx eas-cli@latest deploy --prod"
+    "deploy:web": "npm run build:web && npx eas-cli@latest deploy --prod",
+    "demo:content": "node scripts/demo-content.mjs",
+    "build:web": "expo export -p web && node scripts/offline.mjs",
+    "test:prototype": "node scripts/test-prototype.mjs"
   },
   "private": true
 }

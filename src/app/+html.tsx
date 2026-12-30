@@ -3,9 +3,13 @@ import type { PropsWithChildren } from 'react';
 
 /**
  * On a computer or tablet the link opens the app inside a phone mockup
- * (public/phone.html). Phones, and the app inside the mockup, carry on as normal.
+ * (public/phone.html). Adding ?reset to the link starts fresh, for the next person at a demo. Phones, and the app inside the mockup, carry on as normal.
  */
-const SHOW_IN_PHONE = `if (window.top === window.self && matchMedia('(min-width: 600px) and (min-height: 500px)').matches) location.replace('/phone.html#' + location.pathname + location.search);`;
+const SHOW_IN_PHONE = `if (new URLSearchParams(location.search).has('reset')) { localStorage.clear(); history.replaceState(null, '', location.pathname); }
+if (window.top === window.self && matchMedia('(min-width: 600px) and (min-height: 500px)').matches) location.replace('/phone.html#' + location.pathname + location.search);`;
+
+/** Keeps a copy of the app for when there is no internet (written by scripts/offline.mjs). */
+const WORK_OFFLINE = `if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});`;
 
 /**
  * The page shell for the web version. The extra tags let the app open full
@@ -26,6 +30,7 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-title" content="Consent App" />
         <meta name="theme-color" content="#050506" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <script dangerouslySetInnerHTML={{ __html: WORK_OFFLINE }} />
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: 'html, body { background-color: #050506; }' }} />
       </head>

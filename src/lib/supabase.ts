@@ -4,11 +4,20 @@ import { createClient } from '@supabase/supabase-js';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 
+import { createDemoFetch } from '@/lib/demo/backend';
+
+/**
+ * The prototype runs on its own, with no server: requests go to the built-in
+ * backend in src/lib/demo. Set EXPO_PUBLIC_USE_SUPABASE=true in .env to use the
+ * real database instead.
+ */
+export const isPrototype = process.env.EXPO_PUBLIC_USE_SUPABASE !== 'true';
+
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const key = process.env.EXPO_PUBLIC_SUPABASE_KEY;
 
-/** False until the keys are added to .env (see README). */
-export const isSupabaseConfigured = Boolean(url && key);
+/** False only when the real database is switched on but its keys are missing from .env (see README). */
+export const isSupabaseConfigured = isPrototype || Boolean(url && key);
 
 /**
  * Keeps the session in the phone's encrypted keystore. A session is larger
@@ -44,7 +53,13 @@ const secureStorage = {
 // The keystore only exists on phones. The browser preview uses its own storage.
 const storage = Platform.OS === 'web' ? undefined : secureStorage;
 
-export const supabase = createClient(url ?? 'http://localhost', key ?? 'not-configured', {
+const webStorage = {
+  getItem: (name: string) => globalThis.localStorage?.getItem(name) ?? null,
+  setItem: (name: string, value: string) => globalThis.localStorage?.setItem(name, value),
+};
+
+export const supabase = createClient(isPrototype ? 'http://prototype.local' : (url ?? 'http://localhost'), isPrototype ? 'prototype' : (key ?? 'not-configured'), {
+  global: isPrototype ? { fetch: createDemoFetch(storage ?? webStorage) } : undefined,
   auth: {
     storage,
     autoRefreshToken: true,

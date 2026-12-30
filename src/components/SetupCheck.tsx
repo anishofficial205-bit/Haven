@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { strings } from '@/i18n/en';
-import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { isPrototype, isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 /**
  * Tells the person setting up the project whether the app can reach the
@@ -36,6 +36,7 @@ export function SetupCheck() {
   }
 
   // Nothing to say once the database is reachable and has content.
+  if (isPrototype) return null;
   if (isSupabaseConfigured && !isPending && !error && (data ?? 0) > 0) return null;
 
   return (

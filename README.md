@@ -1,5 +1,9 @@
 # Consent App (working title)
 
+> **Prototype mode:** the app currently runs on its own, with no server or accounts to set up.
+> Sign-up, posts and progress are kept in the browser being used. The Supabase steps below are only
+> needed if you set `EXPO_PUBLIC_USE_SUPABASE=true` in `.env`.
+
 An anonymous, mobile-first space where young people practise consent. The full
 product spec is in [docs/SPEC.md](docs/SPEC.md).
 

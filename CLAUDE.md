@@ -19,7 +19,11 @@ Full spec: `docs/SPEC.md`. Read it before changing anything. Expo-specific rules
   person's initial (opens Profile, in Profile orange) and the panic shield as matching round buttons.
   Approved mockups: https://claude.ai/artifact/MmkAevChtn62VdSL1h4pxq and
   https://claude.ai/artifact/5PxDfxQRBMPEr4FfrNSdt4 (variation 1).
-- Backend: Supabase (Postgres, Auth, RLS). SQL in `supabase/migrations/`.
+- Backend: none by default. The prototype answers its own requests on the device (`src/lib/demo/backend.ts`,
+  content in `content/demo.json`), so it can't go down at a demo. Data stays in that browser; passwords are
+  never checked or stored; replies approve themselves after 15 seconds.
+  `EXPO_PUBLIC_USE_SUPABASE=true` in `.env` switches to the real Supabase (Postgres, Auth, RLS;
+  SQL in `supabase/migrations/`). Both answer the same requests, so screens never need to know which is on.
 - Data: TanStack Query + `src/lib/supabase.ts`.
 - Icons: `lucide-react-native`. Fonts: Poppins (text), Doto (dot-matrix numbers).
 
@@ -29,6 +33,8 @@ Full spec: `docs/SPEC.md`. Read it before changing anything. Expo-specific rules
 npx expo start          # run; scan the QR code with Expo Go
 npx tsc --noEmit        # typecheck
 npx expo lint           # lint
+npm run test:prototype  # checks the built-in backend
+npm run demo:content    # rebuild content/demo.json after changing seed SQL
 npm run test:db         # database security tests (in-memory Postgres, no Supabase needed)
 npx expo install <pkg>  # add a package (never plain npm install)
 npm run deploy:web      # publish the web version to https://anish205-consent-app.expo.app
@@ -79,6 +85,9 @@ Call `useBlockScreenshots()` (src/lib/privacy.ts) on confession detail and help 
 The live link opens as a phone mockup on computers: `src/app/+html.tsx` sends wide screens to
 `public/phone.html`, which runs the real app in a frame. Phones get the app full screen.
 `PhoneMockup.web.tsx` adds the status-bar insets and mouse drag-to-scroll inside the frame.
+
+After one visit the site also works offline (`scripts/offline.mjs` writes `sw.js` on each web build).
+Adding `?reset` to the link clears this browser's data, for the next person at a demo.
 
 ## Posts
 
