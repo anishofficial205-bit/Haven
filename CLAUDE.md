@@ -17,6 +17,10 @@ Full spec: `docs/SPEC.md`. Read it before changing anything. Expo-specific rules
   Scenarios is the first screen done this way (picture hero + picture pills, `ScenarioArt`).
   Tabs share one top bar (`AppHeader`): the tab's name in a chip with its area's colour dot, then the
   person's initial (opens Profile, in Profile orange) and the panic shield as matching round buttons.
+  Home is about the person: their character and name in the question, a "How's today?" check-in, one suggestion
+  with its reason (`src/lib/suggest.ts`), and a question about a scenario finished on an earlier day
+  (`src/lib/checkIn.ts`). `?tomorrow` on the web link jumps a day ahead to show it. Confess is a notepad whose
+  pages turn over the top (`Notepad`); never sideways swipes, the designer finds them too much like dating apps.
   Approved mockups: https://claude.ai/artifact/MmkAevChtn62VdSL1h4pxq and
   https://claude.ai/artifact/5PxDfxQRBMPEr4FfrNSdt4 (variation 1).
 - Backend: none by default. The prototype answers its own requests on the device (`src/lib/demo/backend.ts`,

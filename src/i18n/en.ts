@@ -463,8 +463,44 @@ export const en = {
     helpShort: 'Helplines and people who listen.',
     continueTitle: 'Pick up where you left off',
     daily: 'Daily scenario',
-    // Two lines on purpose: the break is part of the design.
-    ask: 'What do you need\nright now?',
+    /** The person's own name finishes the question, on its own line. */
+    ask: 'What do you need right now,',
+    checkIn: {
+      title: "How's today?",
+      moods: { good: 'Good', okay: 'Okay', low: 'Low', rough: 'Rough' },
+    },
+    lookBack: {
+      before: 'You practised ',
+      after: '. Has anything like it come up?',
+      skip: 'Skip this question',
+      answers: { yes: 'Yes, and I said it', hard: 'Yes, it was hard', no: 'Not yet' },
+    },
+    /** Why Home suggests what it does. Always shown above the suggestion. */
+    suggest: {
+      picked: (moment: string) => `Because you picked ${moment}`,
+      startHere: 'A good place to start',
+      halfway: "You're halfway through this one",
+      playedAll: "You've played them all. Try a different ending.",
+      good: 'A good day to try a tricky one',
+      okay: 'Something light for today',
+      low: 'You said today is low',
+      rough: 'You said today is rough. No rush.',
+      goals: {
+        confess: 'You came to get something off your chest',
+        spaces: 'You came to hear from people like you',
+        help: 'You came to talk to someone trained',
+      },
+      saidIt: 'That took nerve. Try another?',
+      wasHard: 'Freezing is normal. It still counts.',
+      slowly: 'Go through it again, slowly',
+      notYet: "You'll be ready if it does",
+      fromSpace: (space: string) => `This week in ${space}`,
+      helpTitle: 'Talk to someone trained',
+      replay: 'Replay',
+      write: 'Write',
+      seeWho: 'See who',
+    },
+    short: { scenarios: 'Practise', confess: 'Confess', spaces: 'Spaces', help: 'Help' },
     weekTitle: 'This week in Spaces',
     confessionMeta: (reactions: number, replies: number) =>
       `${reactions === 1 ? '1 reaction' : `${reactions} reactions`} · ${replies === 1 ? '1 reply' : `${replies} replies`}`,
@@ -474,17 +510,8 @@ export const en = {
       spaces: 'Talk with people who get it',
       help: 'Talk to someone now',
     },
-    /** Under the big door, when it isn't Scenarios */
-    hints: {
-      scenarios: 'A short story where you choose what happens.',
-      confess: 'Nobody will know it was you.',
-      spaces: 'Six rooms, no real names.',
-      help: 'A therapist, a coach or a legal advisor.',
-    },
     open: 'Open',
     lineTitle: 'A line to borrow',
-    today: (title: string) => `Today: ${title}`,
-    continueWith: (title: string) => `Carry on: ${title}`,
     weekInSpaces: (answers: number) =>
       `This week in Spaces · ${answers === 1 ? '1 answer' : `${answers} answers`}`,
     forYou: 'For you',
@@ -559,7 +586,7 @@ export const en = {
     topicLabel: 'Topic',
     replyBar: 'Send support or advice',
     replyTitle: 'Reply',
-    swipeHint: 'Swipe left for the next one',
+    turnHint: 'Drag the page up to turn it',
     counter: (current: number, total: number) => `${String(current).padStart(2, '0')}/${String(total).padStart(2, '0')}`,
     next: 'Next confession',
     previous: 'Previous confession',

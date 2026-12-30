@@ -3,9 +3,21 @@ import type { PropsWithChildren } from 'react';
 
 /**
  * On a computer or tablet the link opens the app inside a phone mockup
- * (public/phone.html). Adding ?reset to the link starts fresh, for the next person at a demo. Phones, and the app inside the mockup, carry on as normal.
+ * (public/phone.html). Phones, and the app inside the mockup, carry on as normal.
+ * Two extras for demos: ?reset starts fresh for the next person, and ?tomorrow jumps to
+ * the next day, so Home asks about the scenario they just finished.
  */
-const SHOW_IN_PHONE = `if (new URLSearchParams(location.search).has('reset')) { localStorage.clear(); history.replaceState(null, '', location.pathname); }
+const SHOW_IN_PHONE = `if (new URLSearchParams(location.search).has('tomorrow')) {
+  try {
+    const data = JSON.parse(localStorage.getItem('prototype_data') || '{}');
+    for (const row of data.scenario_progress || []) if (row.completed_at) row.completed_at = new Date(new Date(row.completed_at) - 864e5).toISOString();
+    localStorage.setItem('prototype_data', JSON.stringify(data));
+    const checkIn = JSON.parse(localStorage.getItem('check-in') || '{}');
+    localStorage.setItem('check-in', JSON.stringify({ asked: checkIn.asked || [] }));
+  } catch {}
+  history.replaceState(null, '', location.pathname);
+}
+if (new URLSearchParams(location.search).has('reset')) { localStorage.clear(); history.replaceState(null, '', location.pathname); }
 if (window.top === window.self && matchMedia('(min-width: 600px) and (min-height: 500px)').matches) location.replace('/phone.html#' + location.pathname + location.search);`;
 
 /** Keeps a copy of the app for when there is no internet (written by scripts/offline.mjs). */

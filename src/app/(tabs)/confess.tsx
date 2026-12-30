@@ -1,22 +1,20 @@
 import { router } from 'expo-router';
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUp,
+  ChevronDown,
+  ChevronUp,
   Ellipsis,
   MessageCircle,
   PenLine,
   SlidersHorizontal,
   X,
 } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import {
   ActivityIndicator,
-  Animated,
   FlatList,
   KeyboardAvoidingView,
   Modal,
-  PanResponder,
   Platform,
   Pressable,
   RefreshControl,
@@ -32,6 +30,7 @@ import { Button } from '@/components/Button';
 import { Chip } from '@/components/Chip';
 import { Dots } from '@/components/Dots';
 import { Glow } from '@/components/Glow';
+import { Notepad } from '@/components/Notepad';
 import { PostMenu, type MenuTarget } from '@/components/PostMenu';
 import { PressableScale } from '@/components/PressableScale';
 import { REACTION_ICONS } from '@/components/ReactionBar';
@@ -68,8 +67,8 @@ const menuFor = (post: Post): MenuTarget => ({
 });
 
 /**
- * Two modes. Read: other people's confessions, one card at a time, swiped
- * through. My confessions: what you posted and what came back.
+ * Two modes. Read: other people's confessions, as pages of one notepad you
+ * turn over the top (never sideways: that reads as a dating app). My confessions: what you posted and what came back.
  */
 export default function ConfessScreen() {
   const theme = useTheme();
@@ -93,8 +92,7 @@ export default function ConfessScreen() {
                 onPress={() => setMode(option)}
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
-                style={[styles.segmentItem, selected && { backgroundColor: P[1] }]}
-              >
+                style={[styles.segmentItem, selected && { backgroundColor: P[1] }]}>
                 <AppText variant="label" color={selected ? P[7] : P[1]} numberOfLines={1}>
                   {copy.modes[option]}
                 </AppText>
@@ -107,8 +105,7 @@ export default function ConfessScreen() {
             onPress={() => setFilterOpen(true)}
             accessibilityRole="button"
             accessibilityLabel={copy.filter}
-            style={[styles.filter, filtered && { backgroundColor: P[1], borderColor: P[1] }]}
-          >
+            style={[styles.filter, filtered && { backgroundColor: P[1], borderColor: P[1] }]}>
             <SlidersHorizontal size={18} color={filtered ? P[7] : P[1]} />
           </Pressable>
         ) : null}
@@ -175,36 +172,16 @@ function Deck({ tag, sort, filtered, onMenu }: DeckProps) {
   const posts = (feed.data ?? []).filter((post) => !post.is_mine);
   const post = posts[index];
 
-  if (!post) {
-    const done = posts.length > 0;
+  if (posts.length === 0) {
     return (
       <View style={styles.center}>
         {feed.isPending ? (
           <ActivityIndicator color={P[1]} />
         ) : (
           <>
-            <AppText variant="title" style={styles.centerText}>
-              {done ? copy.endTitle : null}
-            </AppText>
             <AppText color={feed.isError ? theme.danger : theme.textSecondary} style={styles.centerText}>
-              {feed.isError
-                ? strings.feed.loadError
-                : done
-                  ? copy.endBody
-                  : filtered
-                    ? strings.feed.emptyFiltered
-                    : strings.feed.empty}
+              {feed.isError ? strings.feed.loadError : filtered ? strings.feed.emptyFiltered : strings.feed.empty}
             </AppText>
-            {done ? (
-              <Button
-                variant="secondary"
-                label={copy.startAgain}
-                onPress={() => {
-                  setIndex(0);
-                  feed.refetch();
-                }}
-              />
-            ) : null}
             <Compose />
           </>
         )}
@@ -214,25 +191,40 @@ function Deck({ tag, sort, filtered, onMenu }: DeckProps) {
 
   return (
     <View style={styles.deck}>
-      <View style={styles.stack}>
-        <View style={[styles.behind, styles.behindFar]} />
-        <View style={[styles.behind, styles.behindNear]} />
-        <SwipeCard
-          key={post.id}
-          post={post}
-          canGoBack={index > 0}
-          onNext={() => setIndex(index + 1)}
-          onPrevious={() => setIndex(index - 1)}
-          onMenu={() => onMenu(menuFor(post))}
-        />
-      </View>
+      <Notepad
+        index={index}
+        // The last page says there are no more.
+        count={posts.length + 1}
+        onTurn={setIndex}
+        renderPage={(page) =>
+          page < posts.length ? (
+            <Page key={posts[page].id} post={posts[page]} onMenu={() => onMenu(menuFor(posts[page]))} />
+          ) : (
+            <Glow tone={FEATURE_TONE.confess} style={[styles.card, styles.lastPage]}>
+              <AppText variant="title" style={styles.centerText}>
+                {copy.endTitle}
+              </AppText>
+              <AppText style={styles.centerText}>{copy.endBody}</AppText>
+              <Button
+                variant="secondary"
+                label={copy.startAgain}
+                onPress={() => {
+                  setIndex(0);
+                  feed.refetch();
+                }}
+              />
+              <Compose />
+            </Glow>
+          )
+        }
+      />
 
       <Pressable
         onPress={() => setReplyTo(post)}
+        disabled={!post}
         accessibilityRole="button"
         accessibilityLabel={copy.replyBar}
-        style={styles.replyBar}
-      >
+        style={[styles.replyBar, !post && styles.faded]}>
         <AppText variant="label" color={P[2]} style={styles.flex}>
           {copy.replyBar}
         </AppText>
@@ -248,24 +240,23 @@ function Deck({ tag, sort, filtered, onMenu }: DeckProps) {
           accessibilityRole="button"
           accessibilityLabel={copy.previous}
           hitSlop={8}
-          style={[styles.step, index === 0 && styles.faded]}
-        >
-          <ArrowLeft size={16} color={P[1]} />
+          style={[styles.step, index === 0 && styles.faded]}>
+          <ChevronDown size={18} color={P[1]} />
         </Pressable>
         <AppText variant="numeral" color={P[1]} style={styles.counter}>
-          {copy.counter(index + 1, posts.length)}
+          {copy.counter(Math.min(index + 1, posts.length), posts.length)}
         </AppText>
         <AppText variant="caption" color={P[2]} style={styles.flex} numberOfLines={1}>
-          {copy.swipeHint}
+          {post ? copy.turnHint : null}
         </AppText>
         <Pressable
           onPress={() => setIndex(index + 1)}
+          disabled={!post}
           accessibilityRole="button"
           accessibilityLabel={copy.next}
           hitSlop={8}
-          style={styles.step}
-        >
-          <ArrowRight size={16} color={P[1]} />
+          style={[styles.step, !post && styles.faded]}>
+          <ChevronUp size={18} color={P[1]} />
         </Pressable>
       </View>
 
@@ -274,164 +265,111 @@ function Deck({ tag, sort, filtered, onMenu }: DeckProps) {
   );
 }
 
-type CardProps = {
-  post: Post;
-  canGoBack: boolean;
-  onNext: () => void;
-  onPrevious: () => void;
-  onMenu: () => void;
-};
-
-/** One confession, big. Drag it left for the next one, right for the one before. */
-function SwipeCard({ post, canGoBack, onNext, onPrevious, onMenu }: CardProps) {
+/** One confession, as a page of the pad. */
+function Page({ post, onMenu }: { post: Post; onMenu: () => void }) {
   const theme = useTheme();
   const react = useReact();
-  const [x] = useState(() => new Animated.Value(0));
   const [revealed, setRevealed] = useState(false);
+  const [room, setRoom] = useState({ box: 0, words: 0 });
   const hidden = post.trigger_warnings.length > 0 && !revealed;
-
-  const responder = useMemo(
-    () =>
-      PanResponder.create({
-        // Only sideways drags: up and down still scrolls a long confession.
-        onMoveShouldSetPanResponder: (_event, g) => Math.abs(g.dx) > 14 && Math.abs(g.dx) > Math.abs(g.dy) * 1.4,
-        onPanResponderMove: (_event, g) => x.setValue(g.dx),
-        onPanResponderRelease: (_event, g) => {
-          const left = g.dx < -90 || g.vx < -0.8;
-          const right = canGoBack && (g.dx > 90 || g.vx > 0.8);
-          if (!left && !right) {
-            Animated.spring(x, {
-              toValue: 0,
-              useNativeDriver: true,
-              bounciness: 8,
-            }).start();
-            return;
-          }
-          Animated.timing(x, {
-            toValue: left ? -480 : 480,
-            duration: 170,
-            useNativeDriver: true,
-          }).start(() => (left ? onNext() : onPrevious()));
-        },
-        onPanResponderTerminate: () => Animated.spring(x, { toValue: 0, useNativeDriver: true }).start(),
-      }),
-    [x, canGoBack, onNext, onPrevious],
-  );
-
   const length = post.body.length;
   const size = length <= 90 ? 25 : length <= 180 ? 21 : length <= 320 ? 18 : 16;
   const replies = strings.post.replies(post.reply_count);
 
   return (
-    <Animated.View
-      {...responder.panHandlers}
-      style={[
-        styles.cardWrap,
-        {
-          transform: [
-            { translateX: x },
-            {
-              rotate: x.interpolate({
-                inputRange: [-300, 300],
-                outputRange: ['-8deg', '8deg'],
-              }),
-            },
-          ],
-        },
-      ]}
-    >
-      <Glow tone={FEATURE_TONE.confess} style={styles.card}>
-        <View style={styles.row}>
-          <AnonymousAvatar tone={FEATURE_TONE.confess} />
-          <AppText variant="label" numberOfLines={1} style={styles.flex}>
-            {strings.post.anonymous}
-            <AppText variant="caption" color={P[0]}>
-              {'  '}
-              {[timeAgo(post.created_at), post.is_seed ? strings.post.sample : null].filter(Boolean).join(' · ')}
-            </AppText>
+    <Glow tone={FEATURE_TONE.confess} style={styles.card}>
+      <View style={styles.row}>
+        <AnonymousAvatar tone={FEATURE_TONE.confess} />
+        <AppText variant="label" numberOfLines={1} style={styles.flex}>
+          {strings.post.anonymous}
+          <AppText variant="caption" color={P[0]}>
+            {'  '}
+            {[timeAgo(post.created_at), post.is_seed ? strings.post.sample : null].filter(Boolean).join(' · ')}
           </AppText>
-          <Pressable
-            onPress={onMenu}
-            accessibilityRole="button"
-            accessibilityLabel={strings.post.moreOptions}
-            hitSlop={10}
-          >
-            <Ellipsis size={20} color={P[0]} />
-          </Pressable>
-        </View>
+        </AppText>
+        <Pressable
+          onPress={onMenu}
+          accessibilityRole="button"
+          accessibilityLabel={strings.post.moreOptions}
+          hitSlop={10}>
+          <Ellipsis size={20} color={P[0]} />
+        </Pressable>
+      </View>
 
-        {hidden ? (
-          // The real words are not rendered at all until "Show anyway" is tapped.
-          <View style={styles.gate}>
-            <AppText variant="label">{strings.post.warningTitle}</AppText>
-            <View style={styles.wrap}>
-              {post.trigger_warnings.map((warning) => (
-                <Chip key={warning} tone="warning" label={strings.triggerWarnings[warning]} />
-              ))}
-            </View>
-            <Button variant="secondary" label={strings.post.showAnyway} onPress={() => setRevealed(true)} />
+      {hidden ? (
+        // The real words are not rendered at all until "Show anyway" is tapped.
+        <View style={styles.gate}>
+          <AppText variant="label">{strings.post.warningTitle}</AppText>
+          <View style={styles.wrap}>
+            {post.trigger_warnings.map((warning) => (
+              <Chip key={warning} tone="warning" label={strings.triggerWarnings[warning]} />
+            ))}
           </View>
-        ) : (
-          <ScrollView style={styles.flex} contentContainerStyle={styles.words} showsVerticalScrollIndicator={false}>
-            <AppText
-              variant={size > 16 ? 'title' : 'body'}
-              style={size > 16 ? { fontSize: size, lineHeight: size * 1.22 } : undefined}
-            >
-              {post.body}
-            </AppText>
-          </ScrollView>
-        )}
+          <Button variant="secondary" label={strings.post.showAnyway} onPress={() => setRevealed(true)} />
+        </View>
+      ) : (
+        // Only a confession too long for the page scrolls; otherwise a drag here turns the page.
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.words}
+          showsVerticalScrollIndicator={false}
+          scrollEnabled={room.words > room.box + 1}
+          onLayout={(event) => {
+            const box = event.nativeEvent.layout.height;
+            setRoom((now) => ({ ...now, box }));
+          }}>
+          <AppText
+            onLayout={(event) => {
+              const words = event.nativeEvent.layout.height;
+              setRoom((now) => ({ ...now, words }));
+            }}
+            variant={size > 16 ? 'title' : 'body'}
+            style={size > 16 ? { fontSize: size, lineHeight: size * 1.22 } : undefined}>
+            {post.body}
+          </AppText>
+        </ScrollView>
+      )}
 
+      <Pressable onPress={() => openPost(post.id)} accessibilityRole="button" accessibilityHint={strings.post.openPost}>
+        <AppText variant="strip" color={P[0]}>
+          {copy.cardMeta(post.tags.map((tag) => strings.tags[tag]).join(', '), replies).toUpperCase()}
+        </AppText>
+      </Pressable>
+
+      <View style={styles.reactions}>
+        {REACTIONS.map((key) => {
+          const Icon = REACTION_ICONS[key];
+          const selected = post.my_reaction === key;
+          return (
+            <Pressable
+              key={key}
+              onPress={() =>
+                react.mutate({
+                  targetType: 'post',
+                  id: post.id,
+                  current: post.my_reaction,
+                  emoji: key,
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={strings.reactions.count(strings.reactions[key].label, post.reaction_counts[key] ?? 0)}
+              accessibilityState={{ selected }}
+              hitSlop={4}
+              style={[styles.reaction, { backgroundColor: selected ? P[0] : theme.wash }]}>
+              <Icon size={19} color={selected ? P[6] : '#FFFFFF'} fill={selected && key === 'love' ? P[6] : 'none'} />
+            </Pressable>
+          );
+        })}
         <Pressable
           onPress={() => openPost(post.id)}
           accessibilityRole="button"
-          accessibilityHint={strings.post.openPost}
-        >
-          <AppText variant="strip" color={P[0]}>
-            {copy.cardMeta(post.tags.map((tag) => strings.tags[tag]).join(', '), replies).toUpperCase()}
-          </AppText>
+          accessibilityLabel={replies}
+          hitSlop={4}
+          style={[styles.reaction, { backgroundColor: theme.wash }]}>
+          <MessageCircle size={19} color="#FFFFFF" />
         </Pressable>
-
-        <View style={styles.reactions}>
-          {REACTIONS.map((key) => {
-            const Icon = REACTION_ICONS[key];
-            const selected = post.my_reaction === key;
-            return (
-              <Pressable
-                key={key}
-                onPress={() =>
-                  react.mutate({
-                    targetType: 'post',
-                    id: post.id,
-                    current: post.my_reaction,
-                    emoji: key,
-                  })
-                }
-                accessibilityRole="button"
-                accessibilityLabel={strings.reactions.count(
-                  strings.reactions[key].label,
-                  post.reaction_counts[key] ?? 0,
-                )}
-                accessibilityState={{ selected }}
-                hitSlop={4}
-                style={[styles.reaction, { backgroundColor: selected ? P[0] : theme.wash }]}
-              >
-                <Icon size={19} color={selected ? P[6] : '#FFFFFF'} fill={selected && key === 'love' ? P[6] : 'none'} />
-              </Pressable>
-            );
-          })}
-          <Pressable
-            onPress={() => openPost(post.id)}
-            accessibilityRole="button"
-            accessibilityLabel={replies}
-            hitSlop={4}
-            style={[styles.reaction, { backgroundColor: theme.wash }]}
-          >
-            <MessageCircle size={19} color="#FFFFFF" />
-          </Pressable>
-        </View>
-      </Glow>
-    </Animated.View>
+      </View>
+    </Glow>
   );
 }
 
@@ -457,8 +395,7 @@ function ReplySheet({ post, onClose }: { post: Post; onClose: () => void }) {
               onPress={onClose}
               accessibilityRole="button"
               accessibilityLabel={strings.common.close}
-              hitSlop={10}
-            >
+              hitSlop={10}>
               <X size={24} color={theme.text} />
             </Pressable>
           </View>
@@ -476,8 +413,7 @@ function Compose() {
       onPress={() => router.push('/compose')}
       accessibilityRole="button"
       accessibilityLabel={strings.feed.compose}
-      style={[styles.compose, { backgroundColor: theme.primary }]}
-    >
+      style={[styles.compose, { backgroundColor: theme.primary }]}>
       <PenLine size={20} color={theme.onPrimary} />
       <AppText variant="bodyStrong" color={theme.onPrimary}>
         {strings.tabs.confess}
@@ -503,8 +439,7 @@ function Mine({ onMenu }: { onMenu: (target: MenuTarget) => void }) {
           ) : (
             <AppText
               color={mine.isError ? theme.danger : theme.textSecondary}
-              style={[styles.centerText, styles.empty]}
-            >
+              style={[styles.centerText, styles.empty]}>
               {mine.isError ? strings.feed.loadError : copy.mineEmpty}
             </AppText>
           )
@@ -548,8 +483,7 @@ function MinePanel({ post, onMenu }: { post: Post; onMenu: () => void }) {
           onPress={onMenu}
           accessibilityRole="button"
           accessibilityLabel={strings.post.moreOptions}
-          hitSlop={10}
-        >
+          hitSlop={10}>
           <Ellipsis size={20} color={P[2]} />
         </Pressable>
       </View>
@@ -558,8 +492,7 @@ function MinePanel({ post, onMenu }: { post: Post; onMenu: () => void }) {
         onPress={() => openPost(post.id)}
         accessibilityRole="button"
         accessibilityHint={strings.post.openPost}
-        style={styles.panelBody}
-      >
+        style={styles.panelBody}>
         <AppText numberOfLines={5}>{post.body}</AppText>
 
         {status ? (
@@ -659,39 +592,23 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     gap: spacing.md,
   },
-  stack: {
-    flex: 1,
-    paddingTop: 14,
-  },
-  behind: {
-    position: 'absolute',
-    top: 0,
-    height: 60,
-    borderRadius: 28,
-  },
-  behindFar: {
-    left: 26,
-    right: 26,
-    backgroundColor: P[7],
-  },
-  behindNear: {
-    top: 7,
-    left: 13,
-    right: 13,
-    backgroundColor: P[6],
-  },
-  cardWrap: {
-    flex: 1,
-  },
   card: {
     flex: 1,
     borderRadius: 30,
+    borderTopLeftRadius: 14,
+    borderTopRightRadius: 14,
     padding: spacing.lg + 2,
+    // Clear of the rings
+    paddingTop: 34,
     gap: spacing.md,
+  },
+  lastPage: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   words: {
     flexGrow: 1,
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
   },
   gate: {
     flex: 1,

@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Glow } from '@/components/Glow';
-import { Mascot } from '@/components/Mascot';
+import { Character } from '@/components/Character';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { useQuestionReplies, type WeeklyQuestion } from '@/lib/spaces';
@@ -28,7 +28,7 @@ export function QuestionCard({ question, spaceName, tall }: Props) {
       accessibilityLabel={`${question.question}. ${strings.spaces.answerThis}`}
       onPress={() => router.push({ pathname: '/question/[id]', params: { id: question.id } })}>
       <View style={styles.orb}>
-        <Mascot feature="spaces" size={tall ? 58 : 72} />
+        <Character name="peri" size={tall ? 70 : 88} />
       </View>
       <AppText variant="strip" style={styles.eyebrow}>
         {[strings.spaces.thisWeek, spaceName].filter(Boolean).join(' · ').toUpperCase()}

@@ -36,7 +36,8 @@ const LETTERS = 'ABCDEF';
 
 export default function ScenarioScreen() {
   const theme = useTheme();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // again: start over instead of opening where it was left
+  const { id, again } = useLocalSearchParams<{ id: string; again?: string }>();
   const scenario = getScenario(id);
   const progress = useScenarioProgress();
 
@@ -59,7 +60,7 @@ export default function ScenarioScreen() {
     );
   }
 
-  const saved = progress.data?.[scenario.id];
+  const saved = again ? undefined : progress.data?.[scenario.id];
   const startNode = saved && scenario.nodes[saved.current_node] ? saved.current_node : scenario.start;
   return <Player scenario={scenario} startNode={startNode} startPath={saved?.path ?? []} />;
 }
