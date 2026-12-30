@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 
+import { useAnswers, withoutAvoided } from '@/lib/answers';
 import { supabase } from '@/lib/supabase';
 
 export const TAGS = ['relationships', 'family', 'friendships', 'digital', 'college_work', 'boundaries', 'other'] as const;
@@ -78,7 +79,9 @@ const keys = {
 };
 
 export function useConfessionFeed(tag: Tag | null, sort: ConfessionSort) {
+  const answers = useAnswers().data;
   return useQuery({
+    select: (posts) => withoutAvoided(posts, answers) ?? [],
     queryKey: keys.confessions(tag, sort),
     queryFn: async () => {
       const { data, error } = await supabase.rpc('feed_confessions', {

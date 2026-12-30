@@ -1,191 +1,211 @@
-import { ArrowLeft, Eye, EyeOff, Smartphone } from 'lucide-react-native';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Animated, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { ChevronLeft, LockKeyhole } from 'lucide-react-native';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Animated, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { AppText } from '@/components/AppText';
-import { Dots } from '@/components/Dots';
-import { RoundButton } from '@/components/RoundButton';
+import { useDarkStatusBar } from '@/hooks/useFlood';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { useTheme } from '@/hooks/useTheme';
+import { PaletteContext } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
-import { glows, minTapSize, radii, spacing, type GlowTone } from '@/theme';
+import { floodPalette, minTapSize, spacing, type GlowTone } from '@/theme';
 
-/** How many steps joining takes, from the first question to the pledge. */
-export const JOIN_STEPS = 9;
-
-/** The light behind each step walks through the app's own colours. */
-const STEP_TONES: GlowTone[] = ['lilac', 'lilac', 'peri', 'peri', 'pink', 'pink', 'orange', 'mint', 'lilac'];
-
-/** Who can see an answer. Shown right where the question is asked. */
-export type Audience = 'you' | 'nobody' | 'phone';
-const AUDIENCE_ICONS = { you: Eye, nobody: EyeOff, phone: Smartphone };
+/** How many steps joining takes, from age to the final yes. */
+export const JOIN_STEPS = 12;
 
 type Props = {
+  /** The colour that fills the whole screen */
+  tone: GlowTone;
   title: string;
   subtitle?: string;
-  /** Position in the joining flow, from 1. Leave out where there is no progress to show. */
+  /** Position in joining, from 1. Leave out where there is no progress to show. */
   step?: number;
-  audience?: Audience;
+  /** One line about who sees the answer */
+  note?: string;
   onBack?: () => void;
+  onSkip?: () => void;
   children?: ReactNode;
-  /** Buttons pinned under the content */
+  /** Buttons pinned to the bottom */
   footer?: ReactNode;
 };
 
-/** One question to a page: the layout for joining and signing in. */
-export function StepScreen({ title, subtitle, step, audience, onBack, children, footer }: Props) {
-  const theme = useTheme();
+/**
+ * Signing up and signing in: one question to a screen, on one flat colour.
+ * No cards, dots or glow here. The question is the design, and each kind of
+ * answer gets its own shape. Everything inside uses near-black on the colour.
+ */
+export function StepScreen({ tone, title, subtitle, step, note, onBack, onSkip, children, footer }: Props) {
+  useDarkStatusBar();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
+  const palette = floodPalette(tone);
   const scroll = useRef<ScrollView>(null);
   const [enter] = useState(() => new Animated.Value(0));
+  const [paint] = useState(() => new Animated.Value(1));
+  const [progress] = useState(() => new Animated.Value(step ?? 0));
+  const [ground, setGround] = useState({ from: palette.background, to: palette.background });
+  if (ground.to !== palette.background) setGround({ from: ground.to, to: palette.background });
 
-  // Each new question slides in a little, so it's clear the page changed.
+  // The next question comes up while the colour changes underneath it.
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
     enter.setValue(reduced ? 1 : 0);
-    if (!reduced) Animated.timing(enter, { toValue: 1, duration: 240, useNativeDriver: true }).start();
+    if (!reduced) {
+      Animated.spring(enter, { toValue: 1, damping: 22, stiffness: 210, mass: 0.9, useNativeDriver: false }).start();
+    }
   }, [title, enter, reduced]);
+  useEffect(() => {
+    paint.setValue(reduced ? 1 : 0);
+    if (!reduced) Animated.timing(paint, { toValue: 1, duration: 320, useNativeDriver: false }).start();
+  }, [ground.to, paint, reduced]);
+  useEffect(() => {
+    Animated.timing(progress, { toValue: step ?? 0, duration: reduced ? 0 : 320, useNativeDriver: false }).start();
+  }, [step, progress, reduced]);
 
-  const AudienceIcon = audience ? AUDIENCE_ICONS[audience] : null;
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={[styles.page, { backgroundColor: theme.background, paddingTop: insets.top + spacing.sm }]}>
-      <Dots />
-      <TopLight tone={step ? STEP_TONES[step - 1] : 'lilac'} />
-      <View style={styles.bar}>
-        {onBack ? (
-          <RoundButton icon={ArrowLeft} label={strings.common.back} onPress={onBack} />
-        ) : (
-          <View style={styles.barSpace} />
-        )}
-        {step ? (
-          <View
-            style={styles.track}
-            accessibilityRole="progressbar"
-            accessibilityLabel={strings.join.progress(step, JOIN_STEPS)}
-            accessibilityValue={{ min: 0, max: JOIN_STEPS, now: step }}>
-            <View style={[styles.done, { width: `${(step / JOIN_STEPS) * 100}%` }]} />
-          </View>
-        ) : null}
-        <View style={styles.barSpace} />
-      </View>
-
-      <ScrollView ref={scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Animated.View
-          style={[
-            styles.inner,
-            {
-              opacity: enter,
-              transform: [{ translateX: enter.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }],
-            },
-          ]}>
-          <View style={styles.heading}>
-            <AppText variant="display" accessibilityRole="header" style={styles.title}>
-              {title}
-            </AppText>
-            {subtitle ? <AppText color={theme.textSecondary}>{subtitle}</AppText> : null}
-          </View>
-          {children}
-          {audience && AudienceIcon ? (
-            <View style={styles.audience}>
-              <AudienceIcon size={15} color={theme.textSecondary} />
-              <AppText variant="label" color={theme.textSecondary} style={styles.audienceText}>
-                {strings.join.audience[audience]}
-              </AppText>
+    <PaletteContext value={palette}>
+      <Animated.View
+        style={[
+          styles.fill,
+          { backgroundColor: paint.interpolate({ inputRange: [0, 1], outputRange: [ground.from, ground.to] }) },
+        ]}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={[styles.fill, { paddingTop: insets.top }]}>
+          {step ? (
+            <View
+              style={[styles.track, { backgroundColor: palette.border }]}
+              accessibilityRole="progressbar"
+              accessibilityLabel={strings.join.progress(step, JOIN_STEPS)}
+              accessibilityValue={{ min: 0, max: JOIN_STEPS, now: step }}>
+              <Animated.View
+                style={[
+                  styles.done,
+                  {
+                    backgroundColor: palette.text,
+                    width: progress.interpolate({ inputRange: [0, JOIN_STEPS], outputRange: ['0%', '100%'] }),
+                  },
+                ]}
+              />
             </View>
           ) : null}
-        </Animated.View>
-      </ScrollView>
+          <View style={styles.bar}>
+            {onBack ? (
+              <Pressable
+                onPress={onBack}
+                accessibilityRole="button"
+                accessibilityLabel={strings.common.back}
+                style={styles.back}>
+                <ChevronLeft size={30} color={palette.text} strokeWidth={2.4} />
+              </Pressable>
+            ) : (
+              <View />
+            )}
+            {onSkip ? (
+              <Pressable onPress={onSkip} accessibilityRole="button" style={styles.skip}>
+                <AppText variant="bodyStrong">{strings.join.skip}</AppText>
+              </Pressable>
+            ) : null}
+          </View>
 
-      {footer ? <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>{footer}</View> : null}
-    </KeyboardAvoidingView>
-  );
-}
+          <ScrollView
+            ref={scroll}
+            style={styles.fill}
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled">
+            <Animated.View
+              style={[
+                styles.inner,
+                {
+                  opacity: enter.interpolate({ inputRange: [0, 1], outputRange: [0, 1], extrapolate: 'clamp' }),
+                  transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [26, 0] }) }],
+                },
+              ]}>
+              <View style={styles.heading}>
+                <AppText variant="display" accessibilityRole="header" style={styles.title}>
+                  {title}
+                </AppText>
+                {subtitle ? <AppText color={palette.textSecondary}>{subtitle}</AppText> : null}
+              </View>
+              {children}
+            </Animated.View>
+          </ScrollView>
 
-/** A soft light falling from the top of the page. */
-function TopLight({ tone }: { tone: GlowTone }) {
-  const id = useId().replace(/:/g, '');
-  return (
-    <View style={styles.light} pointerEvents="none" aria-hidden>
-      <Svg width="100%" height="100%" preserveAspectRatio="none">
-        <Defs>
-          <RadialGradient id={id} cx="18%" cy="0%" rx="105%" ry="100%" gradientUnits="objectBoundingBox">
-            <Stop offset="0" stopColor={glows[tone][1]} stopOpacity={0.85} />
-            <Stop offset="0.5" stopColor={glows[tone][2]} stopOpacity={0.55} />
-            <Stop offset="1" stopColor={glows[tone][2]} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${id})`} />
-      </Svg>
-    </View>
+          <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
+            {note ? (
+              <View style={styles.note}>
+                <LockKeyhole size={14} color={palette.textSecondary} strokeWidth={2.4} />
+                <AppText variant="label" color={palette.textSecondary} style={styles.noteText}>
+                  {note}
+                </AppText>
+              </View>
+            ) : null}
+            {footer}
+          </View>
+        </KeyboardAvoidingView>
+      </Animated.View>
+    </PaletteContext>
   );
 }
 
 const styles = StyleSheet.create({
-  light: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 380,
-  },
-  page: {
+  fill: {
     flex: 1,
   },
+  track: {
+    height: 4,
+  },
+  done: {
+    height: 4,
+  },
   bar: {
-    minHeight: minTapSize,
-    paddingHorizontal: spacing.lg,
+    height: 54,
+    paddingHorizontal: spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.lg,
   },
-  barSpace: {
-    width: 40,
+  back: {
+    width: minTapSize,
+    height: minTapSize,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  track: {
-    flex: 1,
-    height: 5,
-    borderRadius: radii.pill,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
-  },
-  done: {
-    height: 5,
-    borderRadius: radii.pill,
-    backgroundColor: '#FFFFFF',
+  skip: {
+    height: minTapSize,
+    paddingHorizontal: spacing.md,
+    justifyContent: 'center',
   },
   content: {
     flexGrow: 1,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.xl,
+    paddingHorizontal: spacing.lg + 4,
+    paddingTop: spacing.sm,
     paddingBottom: spacing.xl,
   },
   inner: {
-    gap: spacing.xl,
+    flexGrow: 1,
+    gap: spacing.xl + 4,
   },
   heading: {
     gap: spacing.md,
   },
   title: {
-    fontSize: 30,
-    lineHeight: 34,
-  },
-  audience: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-  },
-  audienceText: {
-    flex: 1,
+    fontSize: 38,
+    lineHeight: 41,
+    letterSpacing: -1.7,
   },
   footer: {
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.lg + 4,
     paddingTop: spacing.md,
-    gap: spacing.sm,
+    gap: spacing.md,
+  },
+  note: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  noteText: {
+    flexShrink: 1,
   },
 });

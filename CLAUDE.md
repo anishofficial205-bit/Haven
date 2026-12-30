@@ -74,7 +74,7 @@ Expo imports that changed in SDK 57: `Tabs` from `expo-router/js-tabs`, `Stack` 
 
 ## Routing
 
-`src/lib/auth.tsx` computes a `stage` (onboarding, recovery, consent, app) and `src/app/_layout.tsx`
+`src/lib/auth.tsx` computes a `stage` (onboarding, consent, app) and `src/app/_layout.tsx`
 guards each screen group with `Stack.Protected`. Add new signed-in screens inside the `app` guard.
 Signed-in screens outside the tabs use `ScreenHeader`, which carries the panic shield.
 `src/lib/panic.tsx` wraps everything: after a quick exit only the calculator is rendered.
@@ -88,6 +88,14 @@ The live link opens as a phone mockup on computers: `src/app/+html.tsx` sends wi
 
 After one visit the site also works offline (`scripts/offline.mjs` writes `sw.js` on each web build).
 Adding `?reset` to the link clears this browser's data, for the next person at a demo.
+
+## Joining
+
+Signing up and in use `StepScreen`: one question per screen on one flat colour (`floodPalette`), near-black
+text and buttons, no dots, cards, glow or yellow. Answer shapes live in `Answers.tsx`. The account half is
+`(onboarding)/join.tsx`; the personal half is `consent.tsx` + `PersonalSteps`. Answers are kept on the phone
+only (`src/lib/answers.ts`, which lists what each one changes) and edited from Profile. No question may be
+added that changes nothing. The recovery code is no longer part of joining; it is optional in Settings.
 
 ## Posts
 

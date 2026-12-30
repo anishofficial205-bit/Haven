@@ -85,7 +85,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.pill,
     borderWidth: 2,
     overflow: 'hidden',
-    backgroundColor: 'rgba(232, 255, 42, 0.1)',
     userSelect: 'none',
   } as object,
   fill: {

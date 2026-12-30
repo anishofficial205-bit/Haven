@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { LogOut, Settings, ShieldAlert } from 'lucide-react-native';
+import { LogOut, Settings, ShieldAlert, SlidersHorizontal } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -71,6 +71,7 @@ export default function ProfileScreen() {
         <Button variant="secondary" label={copy.changeAvatar} onPress={() => setAvatarOpen(true)} />
 
         <MenuGroup>
+          <MenuRow icon={SlidersHorizontal} label={copy.answers} onPress={() => router.push('/settings/answers')} />
           <MenuRow icon={Settings} label={copy.settings} onPress={() => router.push('/settings')} />
           {profile?.role === 'moderator' ? (
             <MenuRow icon={ShieldAlert} label={copy.modQueue} onPress={() => router.push('/mod')} />

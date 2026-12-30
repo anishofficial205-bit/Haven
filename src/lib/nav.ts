@@ -6,6 +6,7 @@ import { router, type Href } from 'expo-router';
  * matching prefix wins, so list the more specific ones first.
  */
 const PARENTS: [prefix: string, parent: Href][] = [
+  ['/settings/answers', '/profile'],
   ['/settings/', '/settings'],
   ['/about/', '/settings'],
   ['/settings', '/profile'],

@@ -25,7 +25,7 @@ export function Button({ label, variant = 'primary', loading, disabled, ...rest 
       style={[
         styles.button,
         variant === 'primary' && { backgroundColor: theme.primary },
-        variant === 'secondary' && { borderWidth: 1.3, borderColor: 'rgba(255, 255, 255, 0.7)' },
+        variant === 'secondary' && { borderWidth: 1.5, borderColor: theme.text },
         variant === 'text' && styles.textOnly,
         { opacity: inactive ? 0.4 : 1 },
       ]}>

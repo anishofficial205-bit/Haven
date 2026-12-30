@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import type { PostCard, PostResult, ReplyCard, ReplyKind, Tag, TriggerWarning } from '@/lib/posts';
+import { useAnswers, withoutAvoided } from '@/lib/answers';
 import { supabase } from '@/lib/supabase';
 
 export type Space = {
@@ -69,7 +70,9 @@ export function useWeeklyQuestions() {
 }
 
 export function useSpaceFeed(spaceId: string, tag: Tag | null, sort: SpaceSort) {
+  const answers = useAnswers().data;
   return useQuery({
+    select: (posts) => withoutAvoided(posts, answers) ?? [],
     queryKey: ['posts', 'space', spaceId, tag, sort],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('feed_space', {

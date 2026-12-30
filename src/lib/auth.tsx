@@ -4,8 +4,8 @@ import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
 import { CONSENT_VERSION } from '@/config';
 import { usernameToEmail, type AgeBand } from '@/lib/account';
+import { forgetAnswers } from '@/lib/answers';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
-import { forgetTopics } from '@/lib/topics';
 
 export type Profile = {
   id: string;
@@ -18,7 +18,7 @@ export type Profile = {
 };
 
 /** Which part of the app the person should be in right now. */
-export type Stage = 'loading' | 'onboarding' | 'recovery' | 'consent' | 'app';
+export type Stage = 'loading' | 'onboarding' | 'consent' | 'app';
 
 type SignUpInput = {
   username: string;
@@ -30,12 +30,9 @@ type SignUpInput = {
 type AuthValue = {
   stage: Stage;
   profile: Profile | null;
-  /** The freshly made recovery code, or null if making it failed. Shown once. */
-  recoveryCode: string | null;
   signUp: (input: SignUpInput) => Promise<void>;
   signIn: (username: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
-  acknowledgeRecoveryCode: () => void;
   acceptConsent: () => Promise<void>;
   setAvatar: (avatarId: number) => Promise<void>;
   /** Checks the current password first, then replaces it. */
@@ -58,11 +55,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const [session, setSession] = useState<Session | null>(null);
   const [sessionLoaded, setSessionLoaded] = useState(!isSupabaseConfigured);
-  // While an account is being created, stay on the sign-up screen until the
-  // recovery code is ready, instead of jumping ahead the moment a session exists.
+  // While an account is being created, stay on the sign-up screen until it is done.
   const [signingUp, setSigningUp] = useState(false);
-  const [showRecovery, setShowRecovery] = useState(false);
-  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -100,14 +94,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   if (!sessionLoaded) stage = 'loading';
   else if (!session || signingUp || accountGone) stage = 'onboarding';
   else if (profileQuery.isPending) stage = 'loading';
-  else if (showRecovery) stage = 'recovery';
   else if (profile?.consent_version !== CONSENT_VERSION) stage = 'consent';
   else stage = 'app';
 
   const value: AuthValue = {
     stage,
     profile,
-    recoveryCode,
 
     async signUp({ username, password, avatarId, ageBand }) {
       setSigningUp(true);
@@ -118,9 +110,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           options: { data: { username, avatar_id: avatarId, age_band: ageBand } },
         });
         if (error) throw error;
-        const code = await supabase.rpc('create_recovery_code');
-        setRecoveryCode(code.error ? null : (code.data as string));
-        setShowRecovery(true);
       } finally {
         setSigningUp(false);
       }
@@ -136,15 +125,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     async signOut() {
       await supabase.auth.signOut();
-      await forgetTopics();
-      setShowRecovery(false);
-      setRecoveryCode(null);
+      await forgetAnswers();
       queryClient.clear();
-    },
-
-    acknowledgeRecoveryCode() {
-      setShowRecovery(false);
-      setRecoveryCode(null);
     },
 
     async acceptConsent() {
@@ -187,9 +169,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw error;
       // The account is gone; clear what this phone remembers of it.
       await supabase.auth.signOut({ scope: 'local' });
-      await forgetTopics();
-      setShowRecovery(false);
-      setRecoveryCode(null);
+      await forgetAnswers();
       queryClient.clear();
     },
   };

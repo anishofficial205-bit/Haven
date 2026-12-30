@@ -21,7 +21,7 @@ import {
   type Scenario,
   type ScenarioStatus,
 } from '@/lib/scenarios';
-import { byTopic, useTopics } from '@/lib/topics';
+import { forYou, useAnswers } from '@/lib/answers';
 import { FEATURE_TONE, radii, shades, spacing, tileGap } from '@/theme';
 
 const copy = strings.scenarios;
@@ -32,20 +32,22 @@ const open = (scenario: Scenario) => router.push({ pathname: '/scenario/[id]', p
 
 export default function ScenariosScreen() {
   const progress = useScenarioProgress();
-  const topics = useTopics();
+  const answers = useAnswers().data;
   const [domain, setDomain] = useState<Domain | null>(null);
   const status = (scenario: Scenario) => statusOf(progress.data?.[scenario.id]);
+
+  const ordered = forYou(scenarios, answers);
 
   // The one to lead with: whatever is half played, else the first unplayed one.
   const featured =
     scenarios
       .filter((scenario) => status(scenario) === 'in_progress')
       .sort((a, b) => progress.data![b.id].updated_at.localeCompare(progress.data![a.id].updated_at))[0] ??
-    byTopic(scenarios, topics.data).find((scenario) => status(scenario) === 'new') ??
+    ordered.find((scenario) => status(scenario) === 'new') ??
     scenarios[0];
   const listed = domain
-    ? scenarios.filter((scenario) => scenario.domain === domain)
-    : scenarios.filter((scenario) => scenario !== featured);
+    ? ordered.filter((scenario) => scenario.domain === domain)
+    : ordered.filter((scenario) => scenario !== featured);
 
   return (
     <Screen contentContainerStyle={styles.content}>

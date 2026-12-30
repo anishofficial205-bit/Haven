@@ -1,3 +1,5 @@
+import { createContext, use } from 'react';
+
 import { useSettings } from '@/lib/settings';
 import { highContrast, palettes, type Palette, type SchemeName } from '@/theme';
 
@@ -6,9 +8,14 @@ export function useSchemeName(): SchemeName {
   return 'dark';
 }
 
+/** Lets one part of the page use other colours: the bright sign-up screens do. */
+export const PaletteContext = createContext<Palette | null>(null);
+
 /** The app's colours, with the high-contrast overrides if switched on in Settings. */
 export function useTheme(): Palette {
   const settings = useSettings();
+  const override = use(PaletteContext);
+  if (override) return override;
   return settings.highContrast ? { ...palettes.dark, ...highContrast } : palettes.dark;
 }
 

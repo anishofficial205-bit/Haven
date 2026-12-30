@@ -78,15 +78,12 @@ function RootNavigator() {
   };
 
   // Each group of screens is only reachable in its own stage, so nobody can
-  // skip the recovery code or the consent screen, or reach the app signed out.
+  // skip the consent screen, or reach the app signed out.
   return (
     <ThemeProvider value={navigationTheme}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={stage === 'onboarding'}>
           <Stack.Screen name="(onboarding)" />
-        </Stack.Protected>
-        <Stack.Protected guard={stage === 'recovery'}>
-          <Stack.Screen name="recovery-code" />
         </Stack.Protected>
         <Stack.Protected guard={stage === 'consent'}>
           <Stack.Screen name="consent" />
@@ -107,6 +104,7 @@ function RootNavigator() {
           <Stack.Screen name="settings/index" />
           <Stack.Screen name="settings/privacy" />
           <Stack.Screen name="settings/account" />
+          <Stack.Screen name="settings/answers" />
           <Stack.Screen name="settings/appearance" />
           <Stack.Screen name="about/[page]" />
           <Stack.Screen name="mod/index" />

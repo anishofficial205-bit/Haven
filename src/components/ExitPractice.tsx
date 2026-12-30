@@ -2,9 +2,9 @@ import { ShieldCheck } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { useTheme } from '@/hooks/useTheme';
+import { PaletteContext } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
-import { radii, shades, spacing } from '@/theme';
+import { palettes, radii, shades, spacing } from '@/theme';
 
 export type PracticeStage = 'app' | 'calculator' | 'done';
 
@@ -15,10 +15,20 @@ const KEYS = [
   ['0', '.', '%', '='],
 ];
 const P = shades.pink;
+const theme = palettes.dark;
+
+type Props = { stage: PracticeStage; onStage: (stage: PracticeStage) => void };
 
 /** A small copy of the app to try the quick exit on, before it's ever needed. */
-export function ExitPractice({ stage, onStage }: { stage: PracticeStage; onStage: (stage: PracticeStage) => void }) {
-  const theme = useTheme();
+export function ExitPractice(props: Props) {
+  return (
+    <PaletteContext value={theme}>
+      <Practice {...props} />
+    </PaletteContext>
+  );
+}
+
+function Practice({ stage, onStage }: Props) {
   if (stage === 'calculator') {
     return (
       <View style={[styles.frame, styles.calculator, { borderColor: theme.border }]}>
@@ -47,7 +57,7 @@ export function ExitPractice({ stage, onStage }: { stage: PracticeStage; onStage
     );
   }
   return (
-    <View style={[styles.frame, { borderColor: theme.border, backgroundColor: theme.surface }]}>
+    <View style={[styles.frame, { borderColor: theme.border, backgroundColor: theme.background }]}>
       <View style={styles.bar}>
         <View style={[styles.chip, { borderColor: theme.border }]}>
           <View style={[styles.dot, { backgroundColor: P[2] }]} />
@@ -74,7 +84,7 @@ export function ExitPractice({ stage, onStage }: { stage: PracticeStage; onStage
 
 const styles = StyleSheet.create({
   frame: {
-    height: 296,
+    height: 330,
     borderRadius: 28,
     borderWidth: 1,
     padding: spacing.lg - 4,
@@ -119,7 +129,7 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.md,
     justifyContent: 'flex-end',
-    backgroundColor: P[6],
+    backgroundColor: P[5],
   },
   line: {
     height: 14,

@@ -13,31 +13,28 @@ import { Screen } from '@/components/Screen';
 import { SetupCheck } from '@/components/SetupCheck';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
+import { forYou, useAnswers, withoutAvoided, type Goal } from '@/lib/answers';
 import { useConfessionFeed, useConfessionOfTheDay, type PostCard } from '@/lib/posts';
 import { scenarios, statusOf, useScenarioProgress } from '@/lib/scenarios';
 import { useQuestionReplies, useSpaces, useWeeklyQuestions, type WeeklyQuestion } from '@/lib/spaces';
-import { byTopic, useTopics } from '@/lib/topics';
-import { FEATURE_TONE, radii, spacing, type Feature, tileGap } from '@/theme';
+import { FEATURE_TONE, radii, spacing, tileGap } from '@/theme';
 
 const copy = strings.home;
 
-/** The three smaller doors under the big one. */
-const DOORS: { feature: Exclude<Feature, 'scenarios' | 'profile'>; route: '/confess' | '/spaces' | '/help' }[] = [
-  { feature: 'confess', route: '/confess' },
-  { feature: 'spaces', route: '/spaces' },
-  { feature: 'help', route: '/help' },
-];
+/** The four doors. The one you came for is the big one; Scenarios until you say otherwise. */
+const ROUTES = { scenarios: '/scenarios', confess: '/confess', spaces: '/spaces', help: '/help' } as const;
+const DOORS = Object.keys(ROUTES) as Goal[];
 
 /**
  * Home asks one question and answers it with four doors, one per section,
- * each in its section's colour with its own character. Scenarios is the big
- * door, because practising is the heart of the app. Underneath, two quiet
+ * each in its section's colour with its own character. The big
+ * door is the one you said you came for when you joined. Underneath, two quiet
  * rows show what's new: this week's question and the confession of the day.
  */
 export default function HomeScreen() {
   const theme = useTheme();
   const progress = useScenarioProgress();
-  const topics = useTopics();
+  const answers = useAnswers().data;
   const spaces = useSpaces();
   const questions = useWeeklyQuestions();
   const pinned = useConfessionOfTheDay();
@@ -45,14 +42,25 @@ export default function HomeScreen() {
 
   // The scenario to offer: one you're in the middle of, else the first you haven't tried.
   const inProgress = scenarios.find((item) => statusOf(progress.data?.[item.id]) === 'in_progress');
-  const scenario = inProgress ?? byTopic(scenarios, topics.data).find((item) => statusOf(progress.data?.[item.id]) === 'new') ?? scenarios[0];
+  const scenario = inProgress ?? forYou(scenarios, answers).find((item) => statusOf(progress.data?.[item.id]) === 'new') ?? scenarios[0];
 
   // The pinned question of a space you joined, else of the first space.
   const space = spaces.data?.find((item) => questions.data?.[item.id]);
   const question = space ? questions.data?.[space.id] : undefined;
 
   // The confession a moderator pinned for today; until one is pinned, the most supported one.
-  const confession = pinned.data ?? supported.data?.find((post) => post.status === 'published') ?? null;
+  const confession =
+    withoutAvoided(pinned.data ? [pinned.data] : [], answers)?.[0] ??
+    supported.data?.find((post) => post.status === 'published') ??
+    null;
+
+  const main: Goal = answers?.goal ?? 'scenarios';
+  const practising = main === 'scenarios' && scenario;
+  const hint = practising
+    ? inProgress
+      ? copy.continueWith(scenario.title)
+      : copy.today(scenario.title)
+    : copy.hints[main];
 
   return (
     <Screen contentContainerStyle={styles.content}>
@@ -60,43 +68,45 @@ export default function HomeScreen() {
         {copy.ask}
       </AppText>
 
-      {scenario ? (
-        <Glow
-          tone={FEATURE_TONE.scenarios}
-          style={styles.hero}
-          accessibilityLabel={`${strings.tabs.scenarios}. ${copy.doors.scenarios}. ${copy.today(scenario.title)}`}
-          onPress={() => router.push({ pathname: '/scenario/[id]', params: { id: scenario.id } })}>
-          <View style={styles.heroMascot}>
-            <Mascot feature="scenarios" size={112} />
-          </View>
-          <AppText variant="strip" style={styles.eyebrow}>
-            {strings.tabs.scenarios.toUpperCase()}
+      <Glow
+        tone={FEATURE_TONE[main]}
+        style={styles.hero}
+        accessibilityLabel={`${strings.tabs[main]}. ${copy.doors[main]}. ${hint}`}
+        onPress={() =>
+          practising
+            ? router.push({ pathname: '/scenario/[id]', params: { id: scenario.id } })
+            : router.navigate(ROUTES[main])
+        }>
+        <View style={styles.heroMascot}>
+          <Mascot feature={main} size={112} />
+        </View>
+        <AppText variant="strip" style={styles.eyebrow}>
+          {strings.tabs[main].toUpperCase()}
+        </AppText>
+        <AppText variant="display" style={styles.heroTitle}>
+          {copy.doors[main]}
+        </AppText>
+        <View style={styles.heroFoot}>
+          <AppText variant="label" numberOfLines={2} style={styles.heroToday}>
+            {hint}
           </AppText>
-          <AppText variant="display" style={styles.heroTitle}>
-            {copy.doors.scenarios}
-          </AppText>
-          <View style={styles.heroFoot}>
-            <AppText variant="label" numberOfLines={2} style={styles.heroToday}>
-              {inProgress ? copy.continueWith(scenario.title) : copy.today(scenario.title)}
+          <View style={[styles.cta, { backgroundColor: theme.primary }]}>
+            {practising ? <Play size={13} color={theme.onPrimary} fill={theme.onPrimary} /> : null}
+            <AppText variant="bodyStrong" color={theme.onPrimary}>
+              {!practising ? copy.open : inProgress ? copy.continue : strings.scenarios.play}
             </AppText>
-            <View style={[styles.cta, { backgroundColor: theme.primary }]}>
-              <Play size={13} color={theme.onPrimary} fill={theme.onPrimary} />
-              <AppText variant="bodyStrong" color={theme.onPrimary}>
-                {inProgress ? copy.continue : strings.scenarios.play}
-              </AppText>
-            </View>
           </View>
-        </Glow>
-      ) : null}
+        </View>
+      </Glow>
 
       <View style={styles.doors}>
-        {DOORS.map(({ feature, route }) => (
+        {DOORS.filter((feature) => feature !== main).map((feature) => (
           <View key={feature} style={styles.doorCell}>
             <Glow
               tone={FEATURE_TONE[feature]}
               style={styles.door}
               accessibilityLabel={`${strings.tabs[feature]}. ${copy.doors[feature]}`}
-              onPress={() => router.navigate(route)}>
+              onPress={() => router.navigate(ROUTES[feature])}>
               <AppText variant="strip" style={styles.eyebrow}>
                 {strings.tabs[feature].toUpperCase()}
               </AppText>
@@ -111,6 +121,14 @@ export default function HomeScreen() {
         ))}
       </View>
 
+      {answers?.hard ? (
+        <Card style={styles.row}>
+          <AppText variant="strip" color={theme.textSecondary}>
+            {copy.lineTitle.toUpperCase()}
+          </AppText>
+          <AppText variant="title">{strings.join.hard.lines[answers.hard]}</AppText>
+        </Card>
+      ) : null}
       {question ? <WeekRow question={question} /> : null}
       {confession ? <ConfessionRow post={confession} /> : null}
 

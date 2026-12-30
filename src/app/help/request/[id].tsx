@@ -10,6 +10,7 @@ import { Chip } from '@/components/Chip';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
+import { useAnswers } from '@/lib/answers';
 import { HELP_MESSAGE_MAX, useCreateRequest, useProfessional } from '@/lib/help';
 import { useBlockScreenshots } from '@/lib/privacy';
 import { radii, spacing, typography } from '@/theme';
@@ -27,8 +28,12 @@ export default function RequestFormScreen() {
 
   const [topic, setTopic] = useState<string | null>(null);
   const [message, setMessage] = useState('');
-  const [language, setLanguage] = useState<string>(copy.languageOptions[0]);
-  const [timeWindow, setTimeWindow] = useState<string>(copy.timeOptions[3]);
+  // Filled in from what they said when joining, and changeable here.
+  const answers = useAnswers().data;
+  const [pickedLanguage, setLanguage] = useState<string | null>(null);
+  const [pickedTime, setTimeWindow] = useState<string | null>(null);
+  const language = pickedLanguage ?? answers?.language ?? copy.languageOptions[0];
+  const timeWindow = pickedTime ?? answers?.time ?? copy.timeOptions[3];
   const [sent, setSent] = useState(false);
 
   const footer = (children: React.ReactNode) => (

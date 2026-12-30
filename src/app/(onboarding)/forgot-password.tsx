@@ -1,19 +1,21 @@
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useState } from 'react';
 
 import { AppText } from '@/components/AppText';
+import { BigInput } from '@/components/BigInput';
 import { Button } from '@/components/Button';
-import { FormScreen } from '@/components/FormScreen';
-import { TextField } from '@/components/TextField';
+import { StepScreen } from '@/components/StepScreen';
 import { PASSWORD_MIN, USERNAME_MAX } from '@/config';
-import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
+import { goBack } from '@/lib/nav';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { floodPalette } from '@/theme';
 
 const copy = strings.forgotPassword;
 
 export default function ForgotPasswordScreen() {
-  const theme = useTheme();
+  const pathname = usePathname();
+  const palette = floodPalette('peri');
   const [username, setUsername] = useState('');
   const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
@@ -40,24 +42,26 @@ export default function ForgotPasswordScreen() {
 
   if (done) {
     return (
-      <FormScreen
+      <StepScreen
+        tone="peri"
         title={copy.successTitle}
         subtitle={copy.successBody}
-        canGoBack={false}
         footer={<Button label={copy.backToSignIn} onPress={() => router.replace('/sign-in')} />}>
         {null}
-      </FormScreen>
+      </StepScreen>
     );
   }
 
   return (
-    <FormScreen
+    <StepScreen
+      tone="peri"
       title={copy.title}
       subtitle={copy.body}
+      onBack={() => goBack(pathname)}
       footer={
         <>
           {error ? (
-            <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
+            <AppText variant="label" color={palette.danger} accessibilityLiveRegion="polite">
               {error}
             </AppText>
           ) : null}
@@ -69,14 +73,14 @@ export default function ForgotPasswordScreen() {
           />
         </>
       }>
-      <TextField
+      <BigInput
         label={strings.signIn.usernameLabel}
         value={username}
         onChangeText={(text) => setUsername(text.trim())}
         maxLength={USERNAME_MAX}
         autoComplete="username"
       />
-      <TextField
+      <BigInput
         label={copy.codeLabel}
         value={code}
         onChangeText={setCode}
@@ -84,7 +88,7 @@ export default function ForgotPasswordScreen() {
         autoComplete="off"
         maxLength={20}
       />
-      <TextField
+      <BigInput
         label={copy.newPasswordLabel}
         value={password}
         onChangeText={setPassword}
@@ -92,9 +96,9 @@ export default function ForgotPasswordScreen() {
         autoComplete="new-password"
         help={strings.createAccount.passwordHelp}
       />
-      <AppText variant="label" color={theme.textSecondary}>
+      <AppText variant="label" color={palette.textSecondary}>
         {copy.lostCode}
       </AppText>
-    </FormScreen>
+    </StepScreen>
   );
 }

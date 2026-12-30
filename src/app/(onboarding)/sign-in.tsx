@@ -2,21 +2,21 @@ import { router, usePathname } from 'expo-router';
 import { useState } from 'react';
 
 import { AppText } from '@/components/AppText';
+import { BigInput } from '@/components/BigInput';
 import { Button } from '@/components/Button';
 import { StepScreen } from '@/components/StepScreen';
-import { TextField } from '@/components/TextField';
+
 import { USERNAME_MAX } from '@/config';
-import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { isUsernameWellFormed } from '@/lib/account';
 import { useAuth } from '@/lib/auth';
 import { goBack } from '@/lib/nav';
 import { isSupabaseConfigured } from '@/lib/supabase';
+import { floodPalette } from '@/theme';
 
 const copy = strings.signIn;
 
 export default function SignInScreen() {
-  const theme = useTheme();
   const pathname = usePathname();
   const { signIn } = useAuth();
   const [username, setUsername] = useState('');
@@ -41,34 +41,29 @@ export default function SignInScreen() {
 
   return (
     <StepScreen
+      tone="peri"
       title={copy.title}
       subtitle={copy.body}
       onBack={() => goBack(pathname)}
       footer={
         <>
           {error ? (
-            <AppText variant="label" color={theme.danger} accessibilityLiveRegion="polite">
+            <AppText variant="label" color={floodPalette('peri').danger} accessibilityLiveRegion="polite">
               {error}
             </AppText>
           ) : null}
-          <Button
-            label={copy.submit}
-            disabled={!username || !password}
-            loading={submitting}
-            onPress={onSubmit}
-          />
+          <Button label={copy.submit} disabled={!username || !password} loading={submitting} onPress={onSubmit} />
           <Button variant="text" label={copy.forgot} onPress={() => router.push('/forgot-password')} />
-          <Button variant="text" label={copy.noAccount} onPress={() => router.replace('/join')} />
         </>
       }>
-      <TextField
+      <BigInput
         label={copy.usernameLabel}
         value={username}
         onChangeText={(text) => setUsername(text.trim())}
         maxLength={USERNAME_MAX}
         autoComplete="username"
       />
-      <TextField
+      <BigInput
         label={copy.passwordLabel}
         value={password}
         onChangeText={setPassword}

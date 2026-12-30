@@ -87,6 +87,30 @@ const night: Palette = {
   danger: '#FF9AA5',
 };
 
+/**
+ * Signing up and signing in fill the whole screen with one flat colour, so
+ * text and controls turn near-black there. Yellow never appears on these.
+ */
+export function floodPalette(tone: GlowTone): Palette {
+  const shade = shades[tone];
+  const ink = shade[8];
+  return {
+    background: shade[2],
+    surface: shade[0],
+    surfaceAlt: shade[1],
+    text: ink,
+    textSecondary: shade[7],
+    border: `${ink}40`,
+    primary: ink,
+    onPrimary: '#FFFFFF',
+    wash: `${ink}1A`,
+    dot: 'transparent',
+    success: shade[7],
+    warning: shade[7],
+    danger: '#8A0F25',
+  };
+}
+
 /** The design is dark only. Both names point at it so nothing breaks if the phone is in light mode. */
 export const palettes = { light: night, dark: night } as const;
 export type SchemeName = keyof typeof palettes;
