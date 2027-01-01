@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/about/:page", "destination": "/about/[page]" },
+    { "source": "/help/requests/:id", "destination": "/help/requests/[id]" },
+    { "source": "/help/tool/:type", "destination": "/help/tool/[type]" },
+    { "source": "/help/:type", "destination": "/help/[type]" },
+    { "source": "/post/:id", "destination": "/post/[id]" },
+    { "source": "/question/:id", "destination": "/question/[id]" },
+    { "source": "/scenario/:id", "destination": "/scenario/[id]" },
+    { "source": "/space/:id", "destination": "/space/[id]" }
+  ],
+  "headers": [{ "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
+}

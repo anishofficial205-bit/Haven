@@ -41,7 +41,8 @@ npm run test:prototype  # checks the built-in backend
 npm run demo:content    # rebuild content/demo.json after changing seed SQL
 npm run test:db         # database security tests (in-memory Postgres, no Supabase needed)
 npx expo install <pkg>  # add a package (never plain npm install)
-npm run deploy:web      # publish the web version to https://anish205-consent-app.expo.app
+# Live: https://haven-consent-app.vercel.app (Vercel rebuilds it on every push to main)
+npm run deploy:web      # older copy at https://anish205-consent-app.expo.app, only updated by hand
 ```
 
 Expo imports that changed in SDK 57: `Tabs` from `expo-router/js-tabs`, `Stack` from `expo-router/stack`.
