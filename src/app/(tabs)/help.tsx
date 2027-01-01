@@ -17,11 +17,11 @@ import { FEATURE_TONE, radii, shades, spacing, tileGap } from '@/theme';
 const copy = strings.help;
 const M = shades[FEATURE_TONE.help];
 
-/** Each door steps one shade deeper. Text flips to dark on the palest one. */
-const DOORS: Record<ProfessionalType, { colors: readonly [string, string, string]; ink: string; wash: string }> = {
-  therapist: { colors: [M[1], M[3], M[4]], ink: M[8], wash: 'rgba(4, 31, 25, 0.14)' },
-  intimacy_coach: { colors: [M[3], M[5], M[6]], ink: '#FFFFFF', wash: 'rgba(255, 255, 255, 0.2)' },
-  legal_advisor: { colors: [M[4], M[6], M[7]], ink: '#FFFFFF', wash: 'rgba(255, 255, 255, 0.2)' },
+/** Each door steps one shade deeper. All are deep enough for white text. */
+const DOORS: Record<ProfessionalType, readonly [string, string, string]> = {
+  therapist: [M[3], M[5], M[6]],
+  intimacy_coach: [M[4], '#127259', '#0A483A'],
+  legal_advisor: [M[5], M[6], M[7]],
 };
 
 /**
@@ -40,32 +40,31 @@ export default function HelpScreen() {
       <Dots />
       {PROFESSIONAL_TYPES.map((type) => {
         const Icon = TYPE_ICONS[type];
-        const door = DOORS[type];
         return (
           <Glow
             key={type}
             tone={FEATURE_TONE.help}
-            colors={door.colors}
+            colors={DOORS[type]}
             style={styles.door}
             accessibilityLabel={`${copy.writeTo(copy.types[type].name)}. ${copy.types[type].when}`}
             onPress={() => router.push({ pathname: '/help/[type]', params: { type } })}>
-            <View style={[styles.icon, { backgroundColor: door.wash }]}>
-              <Icon size={20} color={door.ink} />
+            <View style={styles.icon}>
+              <Icon size={20} color={theme.text} />
             </View>
             <View style={styles.doorFoot}>
               <View style={styles.flex}>
-                <AppText variant="title" color={door.ink}>
+                <AppText variant="title">
                   {copy.types[type].name}
                 </AppText>
-                <AppText variant="label" color={door.ink} style={styles.when}>
+                <AppText variant="label" style={styles.when}>
                   {copy.types[type].when}
                 </AppText>
               </View>
-              <View style={[styles.write, { backgroundColor: type === 'therapist' ? M[8] : M[0] }]}>
-                <AppText variant="label" color={type === 'therapist' ? M[0] : M[7]}>
+              <View style={styles.write}>
+                <AppText variant="label" color={M[7]}>
                   {copy.write}
                 </AppText>
-                <ArrowRight size={15} color={type === 'therapist' ? M[0] : M[7]} />
+                <ArrowRight size={15} color={M[7]} />
               </View>
             </View>
           </Glow>
@@ -132,6 +131,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 14,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -145,6 +145,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   write: {
+    backgroundColor: M[0],
     height: 38,
     paddingHorizontal: spacing.lg,
     borderRadius: radii.pill,
