@@ -37,7 +37,8 @@ const out = {
   questions: questions.map((item, i) => ({ id: id('d', i + 1), question: item.question, space_id: spaceIds.get(item.space_id) })),
   professionals: professionals.map((person, i) => ({ id: id('e', i + 1), ...person })),
   terms,
+  helpReplies: JSON.parse(fs.readFileSync(new URL('content/help-replies.json', here), 'utf8')),
 };
 fs.writeFileSync(new URL('content/demo.json', here), JSON.stringify(out, null, 1) + '\n');
-console.log(Object.entries(out).map(([key, list]) => `${list.length} ${key}`).join(', '));
+console.log(Object.entries(out).map(([key, list]) => `${list.length ?? 'all'} ${key}`).join(', '));
 process.exit(0);

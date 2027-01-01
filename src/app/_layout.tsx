@@ -98,8 +98,7 @@ function RootNavigator() {
           <Stack.Screen name="space/[id]" />
           <Stack.Screen name="question/[id]" />
           <Stack.Screen name="help/[type]" />
-          <Stack.Screen name="help/professional/[id]" />
-          <Stack.Screen name="help/request/[id]" />
+          <Stack.Screen name="help/tool/[type]" />
           <Stack.Screen name="help/requests/index" />
           <Stack.Screen name="help/requests/[id]" />
           <Stack.Screen name="settings/index" />

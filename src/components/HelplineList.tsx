@@ -8,11 +8,11 @@ import { helplines } from '@/lib/helplines';
 import { glows, minTapSize, radii, spacing } from '@/theme';
 
 /** Tap-to-call helplines. Used wherever someone might need help right now. */
-export function HelplineList() {
+export function HelplineList({ ids }: { /** Only these lines. Leave out for all of them. */ ids?: string[] }) {
   const theme = useTheme();
   return (
     <View style={styles.list}>
-      {helplines.map((line) => (
+      {helplines.filter((line) => !ids || ids.includes(line.id)).map((line) => (
         <Pressable
           key={line.id}
           onPress={() => Linking.openURL(`tel:${line.number}`)}

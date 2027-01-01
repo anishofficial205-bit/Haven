@@ -18,6 +18,7 @@ import { AppText } from '@/components/AppText';
 import { Character, type CharacterName } from '@/components/Character';
 import { Dots } from '@/components/Dots';
 import { Glow } from '@/components/Glow';
+import { PanicButton } from '@/components/PanicButton';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
@@ -47,6 +48,8 @@ type Props = Head & {
   note?: string;
   onBack?: () => void;
   onSkip?: () => void;
+  /** Inside the app: the shield, so there is always a way out */
+  shield?: boolean;
   children?: ReactNode;
   /** Buttons pinned to the bottom */
   footer?: ReactNode;
@@ -69,7 +72,7 @@ let last: { head: Head; step?: number } | null = null;
  * character; the answers sit under it on the black dots. Moving on slides the
  * glow away like a card and shows the next one beneath.
  */
-export function StepScreen({ step, order = step ?? 0, note, onBack, onSkip, children, footer, ...head }: Props) {
+export function StepScreen({ step, order = step ?? 0, note, onBack, onSkip, shield, children, footer, ...head }: Props) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -174,6 +177,8 @@ export function StepScreen({ step, order = step ?? 0, note, onBack, onSkip, chil
               <Pressable onPress={onSkip} accessibilityRole="button" style={styles.skip}>
                 <AppText variant="bodyStrong">{strings.join.skip}</AppText>
               </Pressable>
+            ) : shield ? (
+              <PanicButton />
             ) : (
               <View style={styles.space} />
             )}

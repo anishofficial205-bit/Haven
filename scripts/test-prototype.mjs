@@ -70,7 +70,19 @@ const people = await must(db.from('professionals').select('*').eq('type', 'thera
 await must(db.from('help_requests').insert({ professional_id: people[0].id, type: 'therapist', topic: 'Family', message: 'Hi', language: 'English', time_window: 'Any time' }));
 const request = (await must(db.from('help_requests').select('*, professionals(name)').eq('user_id', uid).order('created_at', { ascending: false })))[0];
 await must(db.from('help_messages').insert({ request_id: request.id, body: 'More' }));
-ok('help request and message', people.length === 2 && request.professionals.name === people[0].name && (await must(db.from('help_messages').select('*').eq('request_id', request.id)))[0].sender === 'user');
+ok('help request and message', people.length === 2 && request.paused === false && request.shared.length === 0 && request.professionals.name === people[0].name && (await must(db.from('help_messages').select('*').eq('request_id', request.id)))[0].sender === 'user');
+
+const thread = () => must(db.from('help_messages').select('*').eq('request_id', request.id).order('created_at'));
+const after = async (ms, run) => { const at = Date.now() + ms; Date.now = () => at; try { return await run(); } finally { Date.now = realNow; } };
+await rpc('set_help_paused', { p_request_id: request.id, p_paused: true });
+ok('a paused chat stays quiet', (await after(60_000, thread)).length === 1);
+await rpc('set_help_paused', { p_request_id: request.id, p_paused: false });
+ok('no reply straight away', (await thread()).length === 1);
+const answered = await after(10_000, thread);
+ok('a sample reply arrives', answered.length === 3 && answered[2].sender === 'staff' && (await after(90_000, thread)).length === 3);
+ok('status follows', (await must(db.from('help_requests').select('status').eq('id', request.id).single())).status === 'accepted');
+await must(db.from('help_requests').delete().eq('id', request.id));
+ok('deleting a chat takes its messages too', (await thread()).length === 0 && (await must(db.from('help_requests').select('id'))).length === 0);
 
 const none = await must(db.from('scenario_progress').update({ current_node: 'n2' }).eq('scenario_id', 'x').select('scenario_id'));
 await must(db.from('scenario_progress').insert({ scenario_id: 'x', current_node: 'n2', path: ['a'], completed_at: null }));

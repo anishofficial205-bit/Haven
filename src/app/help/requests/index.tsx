@@ -5,11 +5,14 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'reac
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
+import { ActionRow, Monogram } from '@/components/HelpParts';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useTheme } from '@/hooks/useTheme';
 import { strings } from '@/i18n/en';
 import { useAuth } from '@/lib/auth';
-import { useMyRequests } from '@/lib/help';
+import { PROFESSIONAL_TYPES, useMyRequests } from '@/lib/help';
+import { useHelpTools } from '@/lib/helpTools';
+import { TYPE_ICONS } from '@/lib/icons';
 import { useBlockScreenshots } from '@/lib/privacy';
 import { timeAgo } from '@/lib/time';
 import { spacing } from '@/theme';
@@ -21,6 +24,14 @@ export default function MyRequestsScreen() {
   const theme = useTheme();
   const { profile } = useAuth();
   const requests = useMyRequests(profile?.id);
+  const { tools } = useHelpTools();
+  // What someone kept stays reachable after a chat is deleted.
+  const kept = {
+    therapist: tools.small,
+    intimacy_coach: tools.line && `“${tools.line}”`,
+    legal_advisor: tools.notes.length > 0 ? copy.notes(tools.notes.length) : null,
+  };
+  const keptTypes = PROFESSIONAL_TYPES.filter((type) => kept[type]);
 
   return (
     <View style={[styles.page, { backgroundColor: theme.background }]}>
@@ -40,13 +51,14 @@ export default function MyRequestsScreen() {
             onPress={() => router.push({ pathname: '/help/requests/[id]', params: { id: request.id } })}>
             <Card>
               <View style={styles.row}>
+                <Monogram name={request.professionals?.name ?? ''} />
                 <View style={styles.flex}>
-                  <AppText variant="bodyStrong">{copy.to(request.professionals?.name ?? '')}</AppText>
+                  <AppText variant="bodyStrong">{request.professionals?.name}</AppText>
                   <AppText variant="label" color={theme.textSecondary}>
-                    {request.topic} · {timeAgo(request.created_at)}
+                    {copy.types[request.type].name} · {timeAgo(request.created_at)}
                   </AppText>
                 </View>
-                <Chip label={copy.statuses[request.status]} />
+                <Chip label={request.paused ? copy.pausedStatus : copy.statuses[request.status]} />
                 <ChevronRight size={20} color={theme.textSecondary} />
               </View>
               <AppText color={theme.textSecondary} numberOfLines={2}>
@@ -55,6 +67,23 @@ export default function MyRequestsScreen() {
             </Card>
           </Pressable>
         ))}
+        {keptTypes.length > 0 ? (
+          <View style={styles.kept}>
+            <AppText variant="heading">{copy.tools.yours}</AppText>
+            {keptTypes.map((type) => (
+              <ActionRow
+                key={type}
+                icon={TYPE_ICONS[type]}
+                title={copy.tools[type]}
+                body={kept[type]!}
+                onPress={() => router.push({ pathname: '/help/tool/[type]', params: { type } })}
+              />
+            ))}
+            <AppText variant="label" color={theme.textSecondary}>
+              {copy.tools.onPhone}
+            </AppText>
+          </View>
+        ) : null}
       </ScrollView>
     </View>
   );
@@ -79,5 +108,9 @@ const styles = StyleSheet.create({
   },
   flex: {
     flex: 1,
+  },
+  kept: {
+    gap: spacing.md,
+    marginTop: spacing.lg,
   },
 });

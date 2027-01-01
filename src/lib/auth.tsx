@@ -6,6 +6,7 @@ import { CONSENT_VERSION } from '@/config';
 import { usernameToEmail, type AgeBand } from '@/lib/account';
 import { forgetAnswers } from '@/lib/answers';
 import { forgetCheckIn } from '@/lib/checkIn';
+import { forgetHelpTools } from '@/lib/helpTools';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 
 export type Profile = {
@@ -128,6 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await supabase.auth.signOut();
       await forgetAnswers();
       await forgetCheckIn();
+      await forgetHelpTools();
       queryClient.clear();
     },
 
@@ -173,6 +175,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await supabase.auth.signOut({ scope: 'local' });
       await forgetAnswers();
       await forgetCheckIn();
+      await forgetHelpTools();
       queryClient.clear();
     },
   };

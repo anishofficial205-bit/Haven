@@ -1,0 +1,19 @@
+{
+  "_note": "Sample replies for the prototype only, one list per turn. First drafts: the expert must review them, and real professionals replace them.",
+  "draft": true,
+  "therapist": [
+    ["Thank you for writing. That can take a lot.", "We can go slowly, and you can skip anything I ask. What has been the hardest part of this week?"],
+    ["Thank you for telling me. You don't have to carry it alone.", "When it gets heavy, is there a person or a place that makes it a little easier?"],
+    ["Thank you for trusting me with that.", "There's one small thing you could try before we talk again. It's under “One small thing” below, and only if you feel like it."]
+  ],
+  "intimacy_coach": [
+    ["I'm glad you asked. Lots of people wonder about this.", "There's no right speed, and you don't owe anyone a reason. What would feel comfortable for you right now?"],
+    ["Thank you for telling me that.", "Would it help to practise the words first? Tap “Practise the words” below."],
+    ["How someone reacts to your no tells you a lot.", "If they push, you can repeat it or leave. You don't need a better reason. How did practising feel?"]
+  ],
+  "legal_advisor": [
+    ["Thank you for telling me. This is not your fault.", "You have options, and you choose which to use. Where did it happen: online, at college or work, or somewhere else?"],
+    ["Thank you for telling me that.", "If you want to, write down what happened and when, while you remember it. “My record” below is a private place for that. Nothing in it reaches me."],
+    ["You don't have to decide anything today.", "You can ask for it to be taken down, report it, or wait. Which of those would you like to understand first?"]
+  ]
+}

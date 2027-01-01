@@ -30,6 +30,8 @@ const KEY = 'prototype_data';
 const USER_ID = '99999999-0000-4000-8000-000000000001';
 /** In the prototype a "moderator" approves replies by itself, after this long. */
 const REVIEW_MS = 15_000;
+/** A sample professional answers by itself after this long, from content/help-replies.json. */
+const REPLY_MS = 6_000;
 const EMOJI = ['with_you', 'hug', 'love', 'got_this', 'same_here'];
 
 const empty = (): State => ({
@@ -102,6 +104,29 @@ export function createDemoFetch(store: Store): typeof fetch {
   const allReplies = (state: State) => [...SEED_REPLIES, ...state.replies].map(dated).map(reviewed);
   const isMine = (row: Row) => row.mine === true;
 
+  /** Adds any sample reply that is due. Says whether something changed. */
+  const answerHelp = (state: State): boolean => {
+    let changed = false;
+    for (const request of state.help_requests) {
+      if (request.paused || request.status === 'closed') continue;
+      const thread = state.help_messages.filter((message) => message.request_id === request.id);
+      const last = thread[thread.length - 1];
+      if (last?.sender === 'staff') continue;
+      const turn = new Set(thread.filter((message) => message.sender === 'staff').map((message) => message.turn)).size;
+      const script: string[] | undefined = (content.helpReplies as unknown as Record<string, string[][]>)[request.type]?.[turn];
+      const due = Date.parse((last ?? request).created_at) + REPLY_MS;
+      if (!script || Date.now() < due) continue;
+      script.forEach((body, index) =>
+        state.help_messages.push({
+          id: newId(), request_id: request.id, sender: 'staff', body, turn, created_at: new Date(due + index).toISOString(),
+        }),
+      );
+      request.status = 'accepted';
+      changed = true;
+    }
+    return changed;
+  };
+
   const reactionFields = (state: State, type: string, row: Row) => {
     const own = state.reactions.find((item) => item.target_type === type && item.target_id === row.id)?.emoji ?? null;
     const counts: Record<string, number> = { ...row.seedCounts };
@@ -142,6 +167,11 @@ export function createDemoFetch(store: Store): typeof fetch {
       return Array.from({ length: 12 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
     },
     reset_password_with_recovery_code: () => true,
+    set_help_paused: (state, args) => {
+      const request = state.help_requests.find((row) => row.id === args.p_request_id);
+      if (request) request.paused = args.p_paused;
+      return null;
+    },
     delete_my_account: (state) => {
       Object.assign(state, empty());
       return null;
@@ -185,7 +215,7 @@ export function createDemoFetch(store: Store): typeof fetch {
         mine: true, status: 'pending', moderation_reason: scan(row.body),
       };
     }
-    if (table === 'help_requests') return { ...row, user_id: USER_ID, status: 'sent' };
+    if (table === 'help_requests') return { shared: [], ...row, user_id: USER_ID, status: 'sent', paused: false };
     if (table === 'help_messages') return { ...row, sender: 'user' };
     if (table === 'reports') return { ...row, status: 'open' };
     if (table === 'scenario_progress') return { ...row, updated_at: row.created_at };
@@ -200,7 +230,7 @@ export function createDemoFetch(store: Store): typeof fetch {
     if (table === 'help_requests') {
       return state.help_requests.map((row) => {
         const person = content.professionals.find((item) => item.id === row.professional_id);
-        return { ...row, professionals: person ? { name: person.name } : null };
+        return { shared: [], paused: false, ...row, professionals: person ? { name: person.name, placeholder: person.placeholder, availability_note: person.availability_note } : null };
       });
     }
     return (state as unknown as Record<string, Row[]>)[table] ?? [];
@@ -269,7 +299,7 @@ export function createDemoFetch(store: Store): typeof fetch {
     const table = url.pathname.slice('/rest/v1/'.length);
     if (table.startsWith('rpc/')) {
       const result = rpc[table.slice(4)]?.(state, body) ?? null;
-      if (table === 'rpc/delete_my_account') await save(state);
+      if (table === 'rpc/delete_my_account' || table === 'rpc/set_help_paused') await save(state);
       return json(result);
     }
 
@@ -282,6 +312,7 @@ export function createDemoFetch(store: Store): typeof fetch {
 
     let rows: Row[] = [];
     if (method === 'GET' || method === 'HEAD') {
+      if (table.startsWith('help_') && answerHelp(state)) await save(state);
       rows = read(state, table).filter(matches);
       const [column, direction] = (url.searchParams.get('order') ?? '').split('.');
       if (column) {
@@ -298,6 +329,11 @@ export function createDemoFetch(store: Store): typeof fetch {
         for (const row of rows) Object.assign(row, body, { updated_at: new Date().toISOString() });
       } else if (method === 'DELETE' && lists[table]) {
         lists[table] = lists[table].filter((row) => !matches(row));
+        if (table === 'help_requests') {
+          state.help_messages = state.help_messages.filter((message: Row) =>
+            state.help_requests.some((request: Row) => request.id === message.request_id),
+          );
+        }
       }
       await save(state);
       if (!headers.get('prefer')?.includes('return=representation')) return json(null, 204);
